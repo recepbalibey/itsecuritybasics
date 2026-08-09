@@ -3,6 +3,7 @@ import { DefenseBuilder } from '../components/DefenseBuilder'
 import { StepFrame, Callout } from '../components/StepFrame'
 import { Button } from '../../../design-system/Button'
 import { Status } from '../../../design-system/Status'
+import { useI18n } from '../../../i18n'
 import type { ControlId } from '../types'
 
 interface DefendStepProps {
@@ -13,20 +14,21 @@ interface DefendStepProps {
 }
 
 export function DefendStep({ enabled, onToggle, onReset, onRun }: DefendStepProps) {
+  const { t } = useI18n()
   return (
     <StepFrame
-      kicker="Step 06 · Defend NovaTech"
+      kicker={t('steps.defend.kicker')}
       phase="defender"
-      title="Where could you have stopped the attack?"
-      guidance="You just ran the whole attack. Security is risk management. You have a limited budget and must prioritise. Choose controls and place them."
+      title={t('steps.defend.title')}
+      guidance={t('steps.defend.guidance')}
       footer={
         <div className="row step-footer">
           <Button onClick={onRun}>
             <Play size={15} strokeWidth={1.75} aria-hidden />
-            Run Attack
+            {t('common.runAttack')}
           </Button>
           <Button variant="ghost" onClick={onReset} disabled={enabled.length === 0}>
-            Reset selection
+            {t('common.resetSelection')}
           </Button>
         </div>
       }
@@ -36,29 +38,22 @@ export function DefendStep({ enabled, onToggle, onReset, onRun }: DefendStepProp
           <Shield size={18} strokeWidth={1.5} aria-hidden className="accent-text" />
           <div className="stack-2">
             <p>
-              Costs are <strong>simulation costs</strong>, not real-world prices. They exist so
-              you cannot simply buy everything.
+              <strong>{t('steps.defend.costNote')}</strong>
             </p>
-            <p className="muted">
-              You can run the attack with any combination, including none. Then you will see what
-              your priorities actually stopped.
-            </p>
+            <p className="muted">{t('steps.defend.comboNote')}</p>
           </div>
         </div>
-        <Callout label="Defense in depth" tone="neutral">
+        <Callout label={t('steps.defend.depthCallout')} tone="neutral">
           <div className="stack-2">
-            <p className="muted">
-              One control rarely stops an entire attack. Layers of controls, placed at different
-              points, cut the attack short where earlier ones fail.
-            </p>
+            <p className="muted">{t('steps.defend.depthNote')}</p>
             <div className="row" style={{ flexWrap: 'wrap' }}>
-              <Status tone="accent">Email gateway</Status>
+              <Status tone="accent">{t('labData.placements.email')}</Status>
               <span className="faint">→</span>
-              <Status tone="accent">Employee</Status>
+              <Status tone="accent">{t('labData.placements.employee')}</Status>
               <span className="faint">→</span>
-              <Status tone="accent">Internal network</Status>
+              <Status tone="accent">{t('labData.placements.network')}</Status>
               <span className="faint">→</span>
-              <Status tone="accent">Database</Status>
+              <Status tone="accent">{t('labData.placements.database')}</Status>
             </div>
           </div>
         </Callout>

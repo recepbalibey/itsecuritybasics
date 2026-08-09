@@ -1,30 +1,28 @@
 import { ChevronDown } from 'lucide-react'
+import { useI18n } from '../../../i18n'
 import type { Asset, CIAKey, CIALevel } from '../types'
 
 export function CiaGauge({ value }: { value: Record<CIAKey, CIALevel> }) {
-  const rows: { key: CIAKey; label: string; hint: string }[] = [
-    { key: 'confidentiality', label: 'Confidentiality', hint: 'Who can see the data?' },
-    { key: 'integrity', label: 'Integrity', hint: 'Who can change the data?' },
-    { key: 'availability', label: 'Availability', hint: 'Can legitimate users access it?' },
-  ]
+  const { t } = useI18n()
+  const keys: CIAKey[] = ['confidentiality', 'integrity', 'availability']
   const levelCount: Record<CIALevel, number> = { HIGH: 3, MEDIUM: 2, LOW: 1 }
   return (
     <div className="stack-3">
-      {rows.map((r) => {
-        const lv = value[r.key]
+      {keys.map((k) => {
+        const lv = value[k]
         const filled = levelCount[lv]
         return (
-          <div key={r.key} className="cia-row">
+          <div key={k} className="cia-row">
             <div className="cia-row__label">
-              <span className="cia-row__name">{r.label}</span>
+              <span className="cia-row__name">{t(`labData.terms.c.${keys.indexOf(k)}`)}</span>
               <span className="text-mono accent-text">{lv}</span>
             </div>
-            <div className="cia-row__bar" role="img" aria-label={`${r.label}: ${lv}`}>
+            <div className="cia-row__bar" role="img" aria-label={`${t(`labData.terms.c.${keys.indexOf(k)}`)}: ${lv}`}>
               {[0, 1, 2].map((i) => (
                 <span key={i} className={i < filled ? 'cia-row__seg is-filled' : 'cia-row__seg'} />
               ))}
             </div>
-            <span className="cia-row__hint muted">{r.hint}</span>
+            <span className="cia-row__hint muted">{t(`labData.terms.cHint.${k}`)}</span>
           </div>
         )
       })}
@@ -39,18 +37,19 @@ interface NodeProps {
 }
 
 function MapNode({ asset, selected, onClick }: NodeProps) {
+  const { t } = useI18n()
   return (
     <button
       type="button"
       className={`mapnode${selected ? ' is-selected' : ''}`}
       onClick={onClick}
       aria-pressed={selected}
-      aria-label={`Inspect ${asset.name}`}
+      aria-label={t('steps.understand.inspectAria', { asset: asset.name })}
       tabIndex={0}
     >
       <span className="mapnode__name">{asset.name}</span>
       <span className={`mapnode__type${selected ? ' accent-text' : ''}`}>{asset.type}</span>
-      {asset.importance === 'HIGH' ? <span className="mapnode__tag">High importance</span> : null}
+      {asset.importance === 'HIGH' ? <span className="mapnode__tag">{t('statusLabels.highImportance')}</span> : null}
     </button>
   )
 }
@@ -64,11 +63,12 @@ interface SystemMapProps {
 }
 
 export function SystemMap({ assets, selected, onSelect }: SystemMapProps) {
+  const { t } = useI18n()
   const find = (id: string) => assets.find((a) => a.id === id)!
   return (
-    <div className="sysmap" role="group" aria-label="NovaTech system map">
+    <div className="sysmap hologram-zone" role="group" aria-label="NovaTech system map">
       <div className="sysmap__zone sysmap__zone--internet">
-        <span className="text-label muted sysmap__zone-label">Public internet</span>
+        <span className="text-label muted sysmap__zone-label">{t('labData.zones.internet')}</span>
         <div className="sysmap__row">
           <MapNode asset={find('web')} selected={selected === 'web'} onClick={() => onSelect('web')} />
         </div>
@@ -77,7 +77,7 @@ export function SystemMap({ assets, selected, onSelect }: SystemMapProps) {
         <MapLink />
       </div>
       <div className="sysmap__zone sysmap__zone--edge">
-        <span className="text-label muted sysmap__zone-label">Edge</span>
+        <span className="text-label muted sysmap__zone-label">{t('labData.zones.edge')}</span>
         <div className="sysmap__row">
           <MapNode asset={find('email')} selected={selected === 'email'} onClick={() => onSelect('email')} />
         </div>
@@ -86,7 +86,7 @@ export function SystemMap({ assets, selected, onSelect }: SystemMapProps) {
         <MapLink />
       </div>
       <div className="sysmap__zone sysmap__zone--core">
-        <span className="text-label muted sysmap__zone-label">Internal server network</span>
+        <span className="text-label muted sysmap__zone-label">{t('labData.zones.core')}</span>
         <div className="sysmap__row">
           <MapNode asset={find('app')} selected={selected === 'app'} onClick={() => onSelect('app')} />
           <MapNode asset={find('db')} selected={selected === 'db'} onClick={() => onSelect('db')} />
@@ -97,7 +97,7 @@ export function SystemMap({ assets, selected, onSelect }: SystemMapProps) {
         <MapLink />
       </div>
       <div className="sysmap__zone sysmap__zone--employees">
-        <span className="text-label muted sysmap__zone-label">Employees</span>
+        <span className="text-label muted sysmap__zone-label">{t('labData.zones.employees')}</span>
         <div className="sysmap__row">
           <MapNode asset={find('laptop')} selected={selected === 'laptop'} onClick={() => onSelect('laptop')} />
           <MapNode asset={find('admin')} selected={selected === 'admin'} onClick={() => onSelect('admin')} />
@@ -113,11 +113,12 @@ interface InspectorProps {
 }
 
 export function AssetInspector({ asset, onClose }: InspectorProps) {
+  const { t } = useI18n()
   return (
-    <aside className="inspector" aria-label={`Asset: ${asset.name}`}>
+    <aside className="inspector" aria-label={t('steps.understand.inspectAria', { asset: asset.name })}>
       <div className="inspector__head">
-        <span className="text-label muted">Asset</span>
-        <button type="button" className="iconbtn" onClick={onClose} aria-label="Close inspector">
+        <span className="text-label muted">{t('labData.terms.asset')}</span>
+        <button type="button" className="iconbtn" onClick={onClose} aria-label={t('steps.understand.closeInspector')}>
           <CloseIcon />
         </button>
       </div>
@@ -135,7 +136,7 @@ export function AssetInspector({ asset, onClose }: InspectorProps) {
           ))}
         </div>
         <div className="inspector__cia">
-          <span className="text-label muted">Why this asset matters · CIA</span>
+          <span className="text-label muted">{t('labData.terms.whyCia')}</span>
           <CiaGauge value={asset.cia} />
         </div>
       </div>

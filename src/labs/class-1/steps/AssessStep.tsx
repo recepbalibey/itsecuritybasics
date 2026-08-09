@@ -1,8 +1,9 @@
 import { ArrowRight, Check, X } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { QUIZ } from '../data'
 import { StepFrame } from '../components/StepFrame'
 import { Button } from '../../../design-system/Button'
+import { useI18n } from '../../../i18n'
+import { useLabCopy } from '../copy'
 import type { ControlId } from '../types'
 
 interface AssessStepProps {
@@ -39,64 +40,60 @@ export function AssessStep({
   onAnswer,
   onContinue,
 }: AssessStepProps) {
-  const controlNames = enabled.length ? enabled.map((id) => CONTROL_NAME[id] ?? id).join(', ') : 'none'
-  const allAnswered = QUIZ.every((q) => quiz[q.id] !== undefined)
-  const correct = QUIZ.filter((q) => quiz[q.id] === q.answer).length
+  const { t } = useI18n()
+  const { controlNames, quiz: quizData } = useLabCopy()
+  const controlNamesText = enabled.length ? enabled.map((id) => controlNames[id]).join(', ') : 'none'
+  const allAnswered = quizData.every((q) => quiz[q.id] !== undefined)
+  const correct = quizData.filter((q) => quiz[q.id] === q.answer).length
 
   return (
     <StepFrame
-      kicker="Step 09 · Final assessment"
+      kicker={t('steps.assess.kicker')}
       phase="defender"
-      title="You were already following a framework."
-      guidance="Your simulation actions map directly onto the NIST Cybersecurity Framework. Then confirm the core ideas."
+      title={t('steps.assess.title')}
+      guidance={t('steps.assess.guidance')}
       footer={
         <div className="row step-footer">
           <Button onClick={onContinue} disabled={!allAnswered}>
-            Submit
+            {t('common.submit')}
             <ArrowRight size={16} strokeWidth={1.75} aria-hidden />
           </Button>
           {!allAnswered ? (
-            <span className="muted" style={{ fontSize: 13 }}>
-              Answer every scenario to continue.
+            <span className="muted" style={{ fontSize: 'var(--text-label)' }}>
+              {t('steps.assess.answerAll')}
             </span>
           ) : (
-            <span className="accent-text text-mono">{correct} / {QUIZ.length} correct</span>
+            <span className="accent-text text-mono">{t('common.correctCount', { correct, total: quizData.length })}</span>
           )}
         </div>
       }
     >
       <div className="stack-5">
         <section className="stack-3">
-          <span className="text-label muted">NIST Cybersecurity Framework</span>
+          <span className="text-label muted">{t('steps.assess.nistLabel')}</span>
           <div className="nist-grid">
-            <NistItem name="IDENTIFY" title="You identified NovaTech's assets." done>
-              You inspected assets and their CIA importance before anything else.
+            <NistItem name="IDENTIFY" title={t('steps.assess.identify.title')} done>
+              {t('steps.assess.identify.body')}
             </NistItem>
-            <NistItem name="PROTECT" title="You added security controls." done>
-              You chose: {controlNames}.
+            <NistItem name="PROTECT" title={t('steps.assess.protect.title')} done>
+              {t('steps.assess.protect.body', { controls: controlNamesText })}
             </NistItem>
-            <NistItem name="DETECT" title={hasMonitoring ? 'You watched for suspicious activity.' : 'You ran without detection.'} done={hasMonitoring}>
-              {hasMonitoring
-                ? 'Logging and endpoint detection made the attack visible while it happened.'
-                : 'No monitoring meant signs of the attack went unnoticed.'}
+            <NistItem name="DETECT" title={t(hasMonitoring ? 'steps.assess.detectYes.title' : 'steps.assess.detectNo.title')} done={hasMonitoring}>
+              {t(hasMonitoring ? 'steps.assess.detectYes.body' : 'steps.assess.detectNo.body')}
             </NistItem>
-            <NistItem name="RESPOND" title={objectivesReached ? 'Response came too late.' : 'You responded early.'} done={!objectivesReached}>
-              {objectivesReached
-                ? 'Controls limited the attack, but the objective was still reached.'
-                : 'Controls stopped the attack before its objective.'}
+            <NistItem name="RESPOND" title={t(objectivesReached ? 'steps.assess.respondLate.title' : 'steps.assess.respondEarly.title')} done={!objectivesReached}>
+              {t(objectivesReached ? 'steps.assess.respondLate.body' : 'steps.assess.respondEarly.body')}
             </NistItem>
-            <NistItem name="RECOVER" title={hasRecovery ? 'Recovery was ready.' : 'No recovery plan existed.'} done={hasRecovery}>
-              {hasRecovery
-                ? 'Backups let NovaTech restore after a worst case.'
-                : 'Without backups, restoration depends on luck.'}
+            <NistItem name="RECOVER" title={t(hasRecovery ? 'steps.assess.recoverYes.title' : 'steps.assess.recoverNo.title')} done={hasRecovery}>
+              {t(hasRecovery ? 'steps.assess.recoverYes.body' : 'steps.assess.recoverNo.body')}
             </NistItem>
           </div>
         </section>
 
         <section className="stack-3">
-          <span className="text-label muted">Scenario check · 4 short situations</span>
+          <span className="text-label muted">{t('steps.assess.scenarioCheck')}</span>
           <div className="stack-3">
-            {QUIZ.map((q) => {
+            {quizData.map((q) => {
               const answered = quiz[q.id] !== undefined
               const isCorrect = quiz[q.id] === q.answer
               return (
@@ -130,8 +127,7 @@ export function AssessStep({
                   </div>
                   {answered ? (
                     <p className={isCorrect ? 'quiz__feedback is-good' : 'quiz__feedback is-bad'}>
-                      {isCorrect ? 'Correct. ' : 'Not quite. '}
-                      {q.why}
+                      {(isCorrect ? t('steps.assess.correct') : t('steps.assess.notQuite')) + q.why}
                     </p>
                   ) : null}
                 </div>
@@ -142,17 +138,4 @@ export function AssessStep({
       </div>
     </StepFrame>
   )
-}
-
-const CONTROL_NAME: Record<ControlId, string> = {
-  mfa: 'MFA',
-  email: 'Email Security',
-  awareness: 'Security Awareness',
-  patch: 'Patch Management',
-  edr: 'EDR',
-  firewall: 'Firewall',
-  segmentation: 'Network Segmentation',
-  least: 'Least Privilege',
-  logging: 'Logging & Monitoring',
-  backups: 'Backups',
 }

@@ -1,47 +1,46 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Layers, Radio, Target } from 'lucide-react'
 import { Button } from '../design-system/Button'
+import { useI18n } from '../i18n'
 
 export function Landing() {
+  const { t } = useI18n()
   return (
     <div className="landing screen-enter">
       <div className="container landing__inner">
         <div className="landing__eyebrow">
-          <span className="text-label accent-text">Interactive security laboratory</span>
+          <span className="text-label accent-text">{t('pages.landing.eyebrow')}</span>
         </div>
 
         <h1 className="text-hero landing__title">
-          Learn security by
+          {t('pages.landing.titleA')}
           <br />
-          interacting with it.
+          {t('pages.landing.titleB')}
         </h1>
 
-        <p className="landing__lead muted">
-          IT Security Basics is a bachelor's course in which you don't just read about
-          attacks. You run them, watch them fail, and fix the systems they break.
-        </p>
+        <p className="landing__lead muted">{t('pages.landing.lead')}</p>
 
         <div className="landing__facts">
           <span className="fact">
-            <LayersIcon /> 8 classes
+            <LayersIcon /> {t('pages.landing.factClasses', { n: 8 })}
           </span>
           <span className="fact">
-            <RadioIcon /> Interactive simulations
+            <RadioIcon /> {t('pages.landing.factSims')}
           </span>
           <span className="fact">
-            <TargetIcon /> Real security concepts
+            <TargetIcon /> {t('pages.landing.factConcepts')}
           </span>
         </div>
 
         <div className="landing__actions">
           <Link to="/class/1">
             <Button size="md">
-              Start Class 1
+              {t('pages.landing.startClass1')}
               <ArrowRight size={16} strokeWidth={1.75} aria-hidden />
             </Button>
           </Link>
           <Link to="/classes" className="landing__secondary">
-            <Button variant="secondary">Browse all classes</Button>
+            <Button variant="secondary">{t('pages.landing.browseAll')}</Button>
           </Link>
         </div>
       </div>

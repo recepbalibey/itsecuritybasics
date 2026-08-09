@@ -1,21 +1,23 @@
 import type { ReactNode } from 'react'
 import { Swords, Shield } from 'lucide-react'
+import { useI18n } from '../../../i18n'
 
 export type Phase = 'attacker' | 'defender'
 
 function PhaseBadge({ phase }: { phase: Phase }) {
+  const { t } = useI18n()
   if (phase === 'attacker') {
     return (
       <span className="phase-badge">
         <Swords size={13} strokeWidth={1.75} aria-hidden />
-        Attacker
+        {t('phase.attacker')}
       </span>
     )
   }
   return (
     <span className="phase-badge phase-badge--defend">
       <Shield size={13} strokeWidth={1.75} aria-hidden />
-      Defender
+      {t('phase.defender')}
     </span>
   )
 }
@@ -54,10 +56,10 @@ interface CalloutProps {
   tone?: 'accent' | 'neutral'
 }
 
-export function Callout({ label = 'What did you learn?', children, tone = 'accent' }: CalloutProps) {
+export function Callout({ label, children, tone = 'accent' }: CalloutProps) {
   return (
     <div className={`callout callout--${tone}`} role="note">
-      <span className="text-label">{label}</span>
+      {label ? <span className="text-label">{label}</span> : null}
       <div className="stack-2">{children}</div>
     </div>
   )

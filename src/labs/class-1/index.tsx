@@ -4,6 +4,7 @@ import { ChevronLeft, ScanEye, RotateCcw } from 'lucide-react'
 import { ProgressIndicator } from '../../design-system/ProgressIndicator'
 import { ErrorState } from '../../design-system/State'
 import { useStudentProgress } from '../../state/progress'
+import { useI18n } from '../../i18n'
 import { initialState, labReducer, loadLab, saveLab, type LabAction } from './state'
 import { runAttack, scoreRun } from './engine'
 import { UnderstandStep } from './steps/UnderstandStep'
@@ -24,6 +25,7 @@ export function ClassOneLab() {
   const [state, dispatch] = useReducer(labReducer, DEFAULTS, loadLab)
   const navigate = useNavigate()
   const { recordResult } = useStudentProgress()
+  const { t } = useI18n()
   const recorded = useRef(false)
 
   useEffect(() => {
@@ -58,7 +60,7 @@ export function ClassOneLab() {
   }
 
   const confirmReset = () => {
-    if (window.confirm('Reset this lab? Your current progress in this session will be erased.')) {
+    if (window.confirm(t('labChrome.resetConfirm'))) {
       dispatch2({ type: 'RESET' })
       navigate('/class/1', { replace: true })
     }
@@ -75,14 +77,14 @@ export function ClassOneLab() {
       <div className="lab__chrome">
         <div className="container">
           <div className="lab__chrome-inner">
-            <Link to="/class/1" className="lab__back" aria-label="Back to class 1">
+            <Link to="/class/1" className="lab__back" aria-label={t('labChrome.backLabel')}>
               <ChevronLeft size={16} strokeWidth={1.75} aria-hidden />
-              <span>Class 01</span>
+              <span>{t('labChrome.backToClass', { id: '01' })}</span>
             </Link>
 
             <div className="lab__meta">
-              <span className="text-label muted">Cyber Attack Simulator</span>
-              <ProgressIndicator step={state.step} total={TOTAL_STEPS} label="Lab progress" />
+              <span className="text-label muted">{t('labChrome.simTitle')}</span>
+              <ProgressIndicator step={state.step} total={TOTAL_STEPS} label={t('labChrome.progressLabel')} />
             </div>
 
             <div className="row">
@@ -90,9 +92,9 @@ export function ClassOneLab() {
                 type="button"
                 className="iconbtn"
                 onClick={() => dispatch2({ type: 'FOCUS', value: !state.isFocus })}
-                aria-label={state.isFocus ? 'Exit focus mode' : 'Enter focus mode'}
+                aria-label={state.isFocus ? t('labChrome.focusExit') : t('labChrome.focusEnter')}
                 aria-pressed={state.isFocus}
-                title="Project this lab (focus mode)"
+                title={t('labChrome.focusTitle')}
               >
                 <ScanEye size={17} strokeWidth={1.5} />
               </button>
@@ -100,8 +102,8 @@ export function ClassOneLab() {
                 type="button"
                 className="iconbtn"
                 onClick={confirmReset}
-                aria-label="Reset lab"
-                title="Reset this lab"
+                aria-label={t('labChrome.resetLabel')}
+                title={t('labChrome.resetTitle')}
               >
                 <RotateCcw size={17} strokeWidth={1.5} />
               </button>
@@ -160,8 +162,8 @@ export function ClassOneLab() {
           />
         ) : (
           <ErrorState
-            title="The simulation lost its state."
-            body="Your defense run could not be restored."
+            title={t('labChrome.errLostTitle')}
+            body={t('labChrome.errLostBody')}
           />
         )
       case 8:
@@ -172,7 +174,7 @@ export function ClassOneLab() {
             onContinue={() => go(9)}
           />
         ) : (
-          <ErrorState title="Nothing to compare." body="Run the attack first." onRetry={() => go(6)} />
+          <ErrorState title={t('labChrome.errCompareTitle')} body={t('labChrome.errCompareBody')} onRetry={() => go(6)} />
         )
       case 9:
         return (
@@ -191,7 +193,7 @@ export function ClassOneLab() {
           <CompleteStep score={score} onContinue={() => navigate('/classes')} />
         )
       default:
-        return <ErrorState title="Unknown step." body="Return to the lab overview and restart." onRetry={() => navigate('/class/1')} />
+        return <ErrorState title={t('labChrome.errUnknownTitle')} body={t('labChrome.errUnknownBody')} onRetry={() => navigate('/class/1')} />
     }
   }
 }

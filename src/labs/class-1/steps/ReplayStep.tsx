@@ -5,8 +5,9 @@ import { KillChain } from '../components/KillChain'
 import { EventLog, type LogEntry } from '../../../design-system/EventLog'
 import { Button } from '../../../design-system/Button'
 import { Tag } from '../../../design-system/Status'
-import { CONTROL_MAP, KILL_STAGES } from '../data'
-import { stoppedAtLabel } from '../engine'
+import { stoppedAtKey } from '../engine'
+import { useI18n } from '../../../i18n'
+import { useLabCopy } from '../copy'
 import type { AttackRun, KillStageId, Outcome, StageResult } from '../types'
 
 interface ReplayStepProps {
@@ -17,18 +18,9 @@ interface ReplayStepProps {
 
 const STAGE_ORDER: KillStageId[] = ['recon', 'weaponization', 'delivery', 'exploitation', 'installation', 'c2', 'actions']
 
-const outcomeMeta = (o: Outcome) => {
-  switch (o) {
-    case 'passed':
-      return { label: 'Passed', cls: 'is-pass' }
-    case 'blocked':
-      return { label: 'Blocked', cls: 'is-block' }
-    case 'not-attempted':
-      return { label: 'Never attempted', cls: '' }
-  }
-}
-
 export function ReplayStep({ run, onContinue, onReplay }: ReplayStepProps) {
+  const { t } = useI18n()
+  const { stagesById, controlById } = useLabCopy()
   const [shown, setShown] = useState(0)
   const [playing, setPlaying] = useState(true)
   const total = run.stages.length
@@ -41,11 +33,11 @@ export function ReplayStep({ run, onContinue, onReplay }: ReplayStepProps) {
   useEffect(() => {
     if (!playing) return
     if (shown >= total) {
-      const t = setTimeout(() => setPlaying(false), 350)
-      return () => clearTimeout(t)
+      const tt = setTimeout(() => setPlaying(false), 350)
+      return () => clearTimeout(tt)
     }
-    const t = setTimeout(() => setShown((s) => s + 1), 850)
-    return () => clearTimeout(t)
+    const tt = setTimeout(() => setShown((s) => s + 1), 850)
+    return () => clearTimeout(tt)
   }, [playing, shown, total])
 
   const visible = run.stages.slice(0, shown)
@@ -69,40 +61,40 @@ export function ReplayStep({ run, onContinue, onReplay }: ReplayStepProps) {
   const events: LogEntry[] = run.events.slice(0, Math.min(shown, run.events.length)).map((e) => ({
     time: e.time,
     level: e.level,
-    message: e.message,
+    message: t(e.message),
   }))
 
   const verdict = finished
     ? run.stoppedAt
       ? {
-          headline: 'Attack stopped',
+          headline: t('steps.replay.attackStopped'),
           detail:
             run.stages.find((s) => s.stage === run.stoppedAt)?.note ??
-            `${stoppedAtLabel(run)} blocked the attack.`,
+            t('steps.replay.attackStoppedDetail', { where: t(stoppedAtKey(run)) }),
         }
       : {
-          headline: 'Attack continued',
-          detail: 'The attacker reached the objective. Persistence, command & control and the goal all succeeded.',
+          headline: t('steps.replay.attackContinued'),
+          detail: t('steps.replay.attackReached'),
         }
     : null
 
   return (
     <StepFrame
-      kicker="Step 07 · Run the attack again"
+      kicker={t('steps.replay.kicker')}
       phase="defender"
-      title="Same attack. Your defenses."
-      guidance="The identical attack restarts. Watch it meet each of your controls in order."
+      title={t('steps.replay.title')}
+      guidance={t('steps.replay.guidance')}
       footer={
         <div className="row step-footer">
           {finished ? (
             <>
               <Button onClick={onContinue}>
-                Continue
+                {t('common.continue')}
                 <ArrowRight size={16} strokeWidth={1.75} aria-hidden />
               </Button>
               <Button variant="ghost" onClick={onReplay}>
                 <RotateCcw size={15} strokeWidth={1.75} aria-hidden />
-                Replay
+                {t('common.replay')}
               </Button>
             </>
           ) : null}
@@ -111,26 +103,24 @@ export function ReplayStep({ run, onContinue, onReplay }: ReplayStepProps) {
     >
       <div className="replay">
         <div className="replay__chain panel panel--inset">
-          <span className="text-label muted">Kill chain</span>
+          <span className="text-label muted">{t('steps.replay.chainLabel')}</span>
           <KillChain states={chainStates} compact />
         </div>
 
         <div className="replay__main stack-3">
           <div className="replay__flow">
             {visible.length === 0 ? (
-              <span className="muted">Starting the simulation...</span>
+              <span className="muted">{t('steps.replay.starting')}</span>
             ) : null}
             {visible.map((s, i) => {
-              const meta = outcomeMeta(s.outcome)
-              const control = s.cause ? CONTROL_MAP[s.cause] : null
+              const meta = outcomeMeta(s.outcome, t)
+              const control = s.cause ? controlById[s.cause] : null
               return (
                 <div key={i} className={`replay__step step-enter ${meta.cls}`}>
                   <span className="replay__idx">{String(i + 1).padStart(2, '0')}</span>
                   <span className="replay__stage">
-                    <span className="replay__stage-name">
-                      {KILL_STAGES.find((ks) => ks.id === s.stage)?.label}
-                    </span>
-                    <span className="replay__note muted">{s.note}</span>
+                    <span className="replay__stage-name">{stagesById[s.stage]?.label}</span>
+                    <span className="replay__note muted">{s.note ? t(s.note) : ''}</span>
                   </span>
                   <span className="replay__outcome">
                     {s.outcome !== 'not-attempted' ? (
@@ -145,13 +135,15 @@ export function ReplayStep({ run, onContinue, onReplay }: ReplayStepProps) {
 
           {verdict ? (
             <div className={`verdict${run.stoppedAt ? ' verdict--stop' : ' verdict--reach'}`}>
-              <span className="text-label muted">Result</span>
+              <span className="text-label muted">{t('steps.replay.result')}</span>
               <p className="text-section">{verdict.headline}</p>
               <p className={run.stoppedAt ? '' : 'muted'}>{verdict.detail}</p>
               {run.stoppedAt ? (
-                <p className="muted" style={{ fontSize: 13 }}>
-                  {stoppedAtLabel(run)}, {events[events.length - 1]?.time ?? 'end'} · controls that
-                  stopped it are listed beside the stage.
+                <p className="muted" style={{ fontSize: 'var(--text-label)' }}>
+                  {t('steps.replay.stoppedAtNote', {
+                    where: t(stoppedAtKey(run)),
+                    time: events[events.length - 1]?.time ?? 'end',
+                  })}
                 </p>
               ) : null}
             </div>
@@ -159,10 +151,23 @@ export function ReplayStep({ run, onContinue, onReplay }: ReplayStepProps) {
         </div>
 
         <div className="replay__log">
-          <span className="text-label muted">Security event log</span>
-          <EventLog entries={events} emptyLabel="No events yet. The attack is starting." />
+          <span className="text-label muted">{t('steps.replay.logLabel')}</span>
+          <EventLog entries={events} emptyLabel={t('steps.replay.emptyLog')} />
         </div>
       </div>
     </StepFrame>
   )
+}
+
+type TFunc = (k: string, v?: Record<string, string | number>) => string
+
+const outcomeMeta = (o: Outcome, t: TFunc): { label: string; cls: string } => {
+  switch (o) {
+    case 'passed':
+      return { label: t('steps.replay.passed'), cls: 'is-pass' }
+    case 'blocked':
+      return { label: t('steps.replay.blocked'), cls: 'is-block' }
+    case 'not-attempted':
+      return { label: t('steps.replay.neverAttempted'), cls: '' }
+  }
 }

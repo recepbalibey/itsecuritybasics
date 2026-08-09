@@ -1,10 +1,11 @@
 import { ArrowRight } from 'lucide-react'
-import { noDefenseRun, scoreRun } from '../engine'
-import { OBJECTIVES } from '../data'
+import { noDefenseRun, scoreRun, type CauseRow } from '../engine'
 import { StepFrame } from '../components/StepFrame'
 import { Button } from '../../../design-system/Button'
 import { Tag, Status } from '../../../design-system/Status'
-import type { AttackRun, ObjectiveId } from '../types'
+import { useI18n } from '../../../i18n'
+import { useLabCopy } from '../copy'
+import type { AttackRun, CIAStatus, ObjectiveId } from '../types'
 
 interface CompareStepProps {
   afterRun: AttackRun
@@ -13,20 +14,22 @@ interface CompareStepProps {
 }
 
 export function CompareStep({ afterRun, objective, onContinue }: CompareStepProps) {
+  const { t } = useI18n()
+  const { objectiveById, controlById } = useLabCopy()
   const before = noDefenseRun(objective)
   const scored = scoreRun(afterRun)
-  const objectiveLabel = OBJECTIVES.find((o) => o.id === objective)?.label ?? ''
+  const objectiveLabel = objectiveById[objective]?.label ?? ''
 
   return (
     <StepFrame
-      kicker="Step 08 · Compare results"
+      kicker={t('steps.compare.kicker')}
       phase="defender"
-      title="What changed because of your decisions?"
-      guidance={`The same attack, before and after your controls. The numbers come from your choices inside this simulation.`}
+      title={t('steps.compare.title')}
+      guidance={t('steps.compare.guidance')}
       footer={
         <div className="row step-footer">
           <Button onClick={onContinue}>
-            Continue
+            {t('common.continue')}
             <ArrowRight size={16} strokeWidth={1.75} aria-hidden />
           </Button>
         </div>
@@ -36,57 +39,52 @@ export function CompareStep({ afterRun, objective, onContinue }: CompareStepProp
         <div className="compare">
           <section className="compare__board">
             <div className="compare__head">
-              <span className="text-label muted">Before</span>
-              <span className="tag">No defenses</span>
+              <span className="text-label muted">{t('steps.compare.before')}</span>
+              <span className="tag">{t('steps.compare.noDefenses')}</span>
             </div>
-            <CompareRow label="Attack progression" value={`${before.passedCount} stages`} />
-            <CompareRow label="Objective" value={objectiveLabel} />
-            <CompareRow label="Confidentiality" value={status(before.confidentiality)} tone={tone(before.confidentiality)} />
-            <CompareRow label="Integrity" value={status(before.integrity)} tone={tone(before.integrity)} />
-            <CompareRow label="Availability" value={status(before.availability)} tone={tone(before.availability)} />
-            <CompareResult label="Business impact" value="HIGH" />
+            <CompareRow label={t('steps.compare.progression')} value={t('steps.compare.stagesCount', { n: before.passedCount })} />
+            <CompareRow label={t('steps.compare.objective')} value={objectiveLabel} />
+            <CompareRow label={t('steps.compare.confidentiality')} value={statusText(t, before.confidentiality)} tone={tone(before.confidentiality)} />
+            <CompareRow label={t('steps.compare.integrity')} value={statusText(t, before.integrity)} tone={tone(before.integrity)} />
+            <CompareRow label={t('steps.compare.availability')} value={statusText(t, before.availability)} tone={tone(before.availability)} />
+            <CompareResult label={t('steps.compare.businessImpact')} value="HIGH" />
           </section>
 
           <section className="compare__board compare__board--after">
             <div className="compare__head">
-              <span className="text-label muted">After</span>
-              <span className="tag tag--accent">Your defenses</span>
+              <span className="text-label muted">{t('steps.compare.after')}</span>
+              <span className="tag tag--accent">{t('steps.compare.yourDefenses')}</span>
             </div>
-            <CompareRow label="Attack progression" value={`${scoreOfRun(afterRun)} stages`} />
-            <CompareRow label="Objective" value={objectiveLabel} />
-            <CompareRow label="Confidentiality" value={status(afterRun.confidentiality)} tone={tone(afterRun.confidentiality)} />
-            <CompareRow label="Integrity" value={status(afterRun.integrity)} tone={tone(afterRun.integrity)} />
-            <CompareRow label="Availability" value={status(afterRun.availability)} tone={tone(afterRun.availability)} />
-            <CompareResult label="Business impact" value={impact(afterRun)} />
+            <CompareRow label={t('steps.compare.progression')} value={t('steps.compare.stagesCount', { n: afterRun.passedCount })} />
+            <CompareRow label={t('steps.compare.objective')} value={objectiveLabel} />
+            <CompareRow label={t('steps.compare.confidentiality')} value={statusText(t, afterRun.confidentiality)} tone={tone(afterRun.confidentiality)} />
+            <CompareRow label={t('steps.compare.integrity')} value={statusText(t, afterRun.integrity)} tone={tone(afterRun.integrity)} />
+            <CompareRow label={t('steps.compare.availability')} value={statusText(t, afterRun.availability)} tone={tone(afterRun.availability)} />
+            <CompareResult label={t('steps.compare.businessImpact')} value={impact(afterRun)} />
           </section>
         </div>
 
         <div className="result-row">
           <section className="score panel panel--inset">
-            <span className="text-label muted">Simulation score</span>
+            <span className="text-label muted">{t('steps.compare.score')}</span>
             <span className="score__num text-mono">{scored.score}</span>
             <span className="text-mono faint">/ 100</span>
             <div className="progress-bar" style={{ width: '100%' }} aria-hidden>
               <div className="progress-bar__fill" style={{ width: `${scored.score}%` }} />
             </div>
-            <span className="muted" style={{ fontSize: 13 }}>
-              Derived from your decisions, not a real-world measurement.
+            <span className="muted" style={{ fontSize: 'var(--text-label)' }}>
+              {t('steps.compare.derived')}
             </span>
           </section>
 
           <section className="why panel panel--elevated">
-            <span className="text-label muted">Why did your defense work, or not?</span>
+            <span className="text-label muted">{t('steps.compare.whyTitle')}</span>
             <ul className="why__list">
               {scored.why.length === 0 ? (
-                <li className="muted">No controls were selected. The attack ran unopposed.</li>
+                <li className="muted">{t('steps.compare.noControls')}</li>
               ) : (
                 scored.why.map((w, i) => (
-                  <li key={i} className="why__item">
-                    <Status tone="accent" icon={w.stage === 'recovery' ? 'check' : 'info'}>
-                      <span className="why__stage text-mono">{w.stage}</span>
-                      {w.detail}
-                    </Status>
-                  </li>
+                  <WhyItem key={i} row={w} t={t} controlName={w.control ? controlById[w.control]?.name : undefined} />
                 ))
               )}
             </ul>
@@ -97,8 +95,28 @@ export function CompareStep({ afterRun, objective, onContinue }: CompareStepProp
   )
 }
 
-function scoreOfRun(run: AttackRun) {
-  return run.passedCount
+type TFunc = (k: string, v?: Record<string, string | number>) => string
+
+function WhyItem({ row, t, controlName }: { row: CauseRow; t: TFunc; controlName?: string }) {
+  return (
+    <li className="why__item">
+      <Status tone="accent" icon={row.stage === 'recovery' ? 'check' : 'info'}>
+        <span className="why__stage text-mono">{row.stage}</span>
+        {row.control ? t(row.detailKey, { control: controlName ?? '' }) : t(row.detailKey)}
+      </Status>
+    </li>
+  )
+}
+
+function statusText(t: TFunc, s: CIAStatus): string {
+  const map: Record<CIAStatus, string> = {
+    COMPROMISED: 'statusLabels.compromised',
+    'AT RISK': 'statusLabels.atRisk',
+    PROTECTED: 'statusLabels.protected',
+    UNCHANGED: 'statusLabels.unchanged',
+    RECOVERED: 'statusLabels.recovered',
+  }
+  return t(map[s])
 }
 
 function CompareRow({
@@ -110,11 +128,11 @@ function CompareRow({
   value: string
   tone?: 'bad' | 'good' | 'neutral'
 }) {
-  const t = tone === 'bad' ? 'compromised' : tone === 'good' ? 'protected' : 'neutral'
+  const tt = tone === 'bad' ? 'compromised' : tone === 'good' ? 'protected' : 'neutral'
   return (
     <div className="compare__row">
       <span className="muted">{label}</span>
-      <Tag tone={t}>{value}</Tag>
+      <Tag tone={tt}>{value}</Tag>
     </div>
   )
 }
@@ -129,11 +147,7 @@ function CompareResult({ label, value }: { label: string; value: string }) {
   )
 }
 
-function status(s: string) {
-  return s
-}
-
-function tone(s: string): 'bad' | 'good' | 'neutral' {
+function tone(s: CIAStatus): 'bad' | 'good' | 'neutral' {
   if (s === 'COMPROMISED' || s === 'AT RISK') return 'bad'
   if (s === 'PROTECTED' || s === 'RECOVERED') return 'good'
   return 'neutral'

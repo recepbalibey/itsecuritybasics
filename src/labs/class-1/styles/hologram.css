@@ -1,0 +1,47 @@
+/* Class 1: hologram effect layer (tasteful sci-fi), imported last so it wins. */
+
+/* Hover lift + glow for the main interactive surfaces of the lab. */
+.mapnode,
+.recon__action,
+.persist__choice,
+.objective,
+.control:not(.is-on),
+.choice:not(.is-on),
+.quiz__opt:not(.is-on):not(.is-right):not(.is-wrong) {
+  transition: border-color var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.mapnode:hover,
+.recon__action:hover,
+.persist__choice:hover,
+.objective:hover,
+.control:not(.is-on):hover,
+.choice:not(.is-on):hover,
+.quiz__opt:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 1px var(--color-accent-border), 0 10px 32px -16px var(--color-accent-glow);
+}
+
+/* Selected variants keep their accent fill and just gain the ring glow. */
+.recon__action.is-on,
+.persist__choice.is-on,
+.objective.is-on,
+.choice.is-on {
+  box-shadow: 0 0 0 1px var(--color-accent-border), 0 6px 24px -14px var(--color-accent-glow);
+}
+
+.mapnode.is-selected {
+  box-shadow: 0 0 0 1px var(--color-accent-border), 0 6px 24px -14px var(--color-accent-glow);
+}
+
+/* The system map gets a subtle inner amber glow on top of its grid. */
+.sysmap {
+  box-shadow: inset 0 0 80px -48px var(--color-accent-glow);
+}
+
+/* Scan overlay for the kill chain in replay: a soft moving band. */
+.killchain.hologram-zone {
+  overflow: hidden;
+}

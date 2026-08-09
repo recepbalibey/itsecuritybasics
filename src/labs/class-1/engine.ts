@@ -1,8 +1,8 @@
-import { CONTROL_MAP } from './data'
 import type {
   AttackRun,
   ControlId,
   EventLine,
+  KillStageId,
   ObjectiveId,
   PhishChoice,
   StageResult,
@@ -15,13 +15,13 @@ export const PHISH_SENDERS = [
 ] as const
 
 export const PHISH_SUBJECTS = [
-  { id: 'calm', text: 'Account verification required', factor: 1 },
-  { id: 'urgent', text: 'URGENT: your access will be locked', factor: 0 },
+  { id: 'calm', textKey: 'steps.phish.subjects.calm', factor: 1 },
+  { id: 'urgent', textKey: 'steps.phish.subjects.urgent', factor: 0 },
 ] as const
 
 export const PHISH_ATTACHMENTS = [
-  { id: 'invoice', text: 'Attach invoice (PDF)', factor: 1 },
-  { id: 'none', text: 'No attachment', factor: 0 },
+  { id: 'invoice', textKey: 'steps.phish.attachments.invoice', factor: 1 },
+  { id: 'none', textKey: 'steps.phish.attachments.none', factor: 0 },
 ] as const
 
 export function phishRealism(p: PhishChoice): number {
@@ -70,64 +70,44 @@ export function runAttack(
   function pushStage(
     stage: StageResult['stage'],
     outcome: StageResult['outcome'],
-    note: string,
+    noteKey: string,
     cause?: ControlId,
   ) {
-    stages.push({ stage, outcome, note, cause })
-    events.push(makeEvent(minute, outcome === 'blocked' ? 'alert' : outcome === 'passed' ? 'warn' : 'info', note))
+    stages.push({ stage, outcome, note: noteKey, cause })
+    events.push(makeEvent(minute, outcome === 'blocked' ? 'alert' : outcome === 'passed' ? 'warn' : 'info', noteKey))
     minute += 2
   }
 
-  function makeEvent(m: number, level: EventLine['level'], message: string): EventLine {
-    return { time: makeTime(m), level, message }
+  function makeEvent(m: number, level: EventLine['level'], messageKey: string): EventLine {
+    return { time: makeTime(m), level, message: messageKey }
   }
 
   /* Reconnaissance */
-  pushStage('recon', 'passed', 'Passive reconnaissance collected public information.')
-  pushStage('weaponization', 'passed', 'A targeted phishing message was prepared.')
+  pushStage('recon', 'passed', 'engine.reconPassed')
+  pushStage('weaponization', 'passed', 'engine.weaponizationPrepared')
 
   /* Delivery */
   let delivered = true
   if (S.has('email')) {
-    pushStage(
-      'delivery',
-      'blocked',
-      'The email gateway filtered the phishing message before it reached Alice.',
-      'email',
-    )
+    pushStage('delivery', 'blocked', 'engine.deliveryGateway', 'email')
     delivered = false
   } else if (S.has('awareness')) {
-    pushStage('delivery', 'blocked', 'Alice recognised the phish and reported it to IT.', 'awareness')
+    pushStage('delivery', 'blocked', 'engine.deliveryAwareness', 'awareness')
     delivered = false
   } else {
-    pushStage('delivery', 'passed', 'The phishing email reached Alice. She opened it.')
+    pushStage('delivery', 'passed', 'engine.deliveryReached')
   }
 
   /* Exploitation */
   if (delivered) {
     if (S.has('mfa')) {
-      pushStage(
-        'exploitation',
-        'blocked',
-        'Alice\u2019s stolen password was not enough. MFA demanded a second factor.',
-        'mfa',
-      )
+      pushStage('exploitation', 'blocked', 'engine.exploitMfa', 'mfa')
     } else if (S.has('patch')) {
-      pushStage(
-        'exploitation',
-        'blocked',
-        'The outdated application was patched. The known vulnerability is gone.',
-        'patch',
-      )
+      pushStage('exploitation', 'blocked', 'engine.exploitPatch', 'patch')
     } else if (S.has('edr')) {
-      pushStage(
-        'exploitation',
-        'blocked',
-        'The malicious process was detected and quarantined during execution.',
-        'edr',
-      )
+      pushStage('exploitation', 'blocked', 'engine.exploitEdr', 'edr')
     } else {
-      pushStage('exploitation', 'passed', 'Stolen credentials accepted. Initial access obtained.')
+      pushStage('exploitation', 'passed', 'engine.exploitPassed')
     }
   } else {
     pushStage('exploitation', 'not-attempted', '')
@@ -138,14 +118,9 @@ export function runAttack(
   /* Installation / persistence */
   if (exploitPassed) {
     if (S.has('edr')) {
-      pushStage(
-        'installation',
-        'blocked',
-        'EDR detected and removed the persistence mechanism.',
-        'edr',
-      )
+      pushStage('installation', 'blocked', 'engine.installEdr', 'edr')
     } else {
-      pushStage('installation', 'passed', 'Persistence active: the attacker can return.')
+      pushStage('installation', 'passed', 'engine.installPassed')
     }
   } else {
     pushStage('installation', 'not-attempted', '')
@@ -156,14 +131,9 @@ export function runAttack(
   /* Command and control */
   if (installPassed) {
     if (S.has('firewall')) {
-      pushStage(
-        'c2',
-        'blocked',
-        'The firewall dropped the suspicious outbound command channel.',
-        'firewall',
-      )
+      pushStage('c2', 'blocked', 'engine.c2Firewall', 'firewall')
     } else {
-      pushStage('c2', 'passed', 'The compromised laptop reached the command server.')
+      pushStage('c2', 'passed', 'engine.c2Passed')
     }
   } else {
     pushStage('c2', 'not-attempted', '')
@@ -175,25 +145,13 @@ export function runAttack(
   let objectiveExecuted = false
   if (c2Passed) {
     if ((objective === 'steal' || objective === 'modify') && (S.has('segmentation') || S.has('least'))) {
-      pushStage(
-        'actions',
-        'blocked',
-        objective === 'steal'
-          ? S.has('segmentation')
-            ? 'Network segmentation kept the employee network away from the database.'
-            : 'Least privilege meant the compromised account could not reach the database.'
-          : S.has('segmentation')
-            ? 'Network segmentation blocked the route to the application and database.'
-            : 'The compromised account lacked write access to customer records.',
-        S.has('segmentation') ? 'segmentation' : 'least',
-      )
+      const segmentation = S.has('segmentation')
+      const key = objective === 'steal'
+        ? segmentation ? 'engine.actionsSegSteal' : 'engine.actionsLeastSteal'
+        : segmentation ? 'engine.actionsSegModify' : 'engine.actionsLeastModify'
+      pushStage('actions', 'blocked', key, segmentation ? 'segmentation' : 'least')
     } else if (objective === 'disrupt' && S.has('firewall')) {
-      pushStage(
-        'actions',
-        'blocked',
-        'The firewall absorbed the traffic aimed at the web server.',
-        'firewall',
-      )
+      pushStage('actions', 'blocked', 'engine.actionsFirewallDisrupt', 'firewall')
     } else {
       pushStage('actions', 'passed', OBJECTIVE_NOTE[objective])
       objectiveExecuted = true
@@ -236,7 +194,7 @@ export function runAttack(
   const passedCount = stages.filter((s) => s.outcome === 'passed').length
 
   if (S.has('logging')) {
-    events.unshift(makeEvent(0, 'info', 'Monitoring is active. Events are being collected.'))
+    events.unshift(makeEvent(0, 'info', 'engine.monitoringActive'))
   }
 
   return {
@@ -253,10 +211,10 @@ export function runAttack(
 }
 
 const OBJECTIVE_NOTE: Record<ObjectiveId, string> = {
-  steal: 'Customer data copied and stolen.',
-  modify: 'Customer records modified inside the application.',
-  ransomware: 'Ransomware encrypted NovaTech\u2019s files.',
-  disrupt: 'The public website went offline.',
+  steal: 'engine.objectiveSteal',
+  modify: 'engine.objectiveModify',
+  ransomware: 'engine.objectiveRansomware',
+  disrupt: 'engine.objectiveDisrupt',
 }
 
 export interface ScoredRun {
@@ -266,8 +224,9 @@ export interface ScoredRun {
 }
 
 export interface CauseRow {
-  stage: string
-  detail: string
+  stage: KillStageId | 'recovery'
+  detailKey: string
+  control?: ControlId
 }
 
 export function scoreRun(run: AttackRun): ScoredRun {
@@ -289,12 +248,10 @@ export function scoreRun(run: AttackRun): ScoredRun {
     if (s.outcome === 'passed') {
       score -= residual[s.stage]
       if (s.stage !== 'recon' && s.stage !== 'weaponization') {
-        why.push({ stage: s.stage, detail: shortStageLabel(s.stage) })
+        why.push({ stage: s.stage, detailKey: shortStageKey(s.stage) })
       }
-    } else if (s.outcome === 'blocked' && s.cause && CONTROL_MAP[s.cause]) {
-      why.push({ stage: s.stage, detail: `${CONTROL_MAP[s.cause].name} stopped it.` })
     } else if (s.outcome === 'blocked') {
-      why.push({ stage: s.stage, detail: shortStageLabel(s.stage) })
+      why.push({ stage: s.stage, detailKey: s.cause ? 'engine.short.stoppedBy' : shortStageKey(s.stage), control: s.cause })
     }
   }
 
@@ -307,37 +264,37 @@ export function scoreRun(run: AttackRun): ScoredRun {
   }
 
   if (run.recoveryReady) {
-    why.push({ stage: 'recovery', detail: 'Backups are ready to restore data.' })
+    why.push({ stage: 'recovery', detailKey: 'engine.short.backupsReady' })
   }
 
   return { run, score: Math.max(0, Math.min(100, score)), why }
 }
 
-function shortStageLabel(id: string): string {
+function shortStageKey(id: KillStageId): string {
   switch (id) {
     case 'delivery':
-      return 'The phishing message got through.'
+      return 'engine.short.delivery'
     case 'exploitation':
-      return 'The attacker gained initial access.'
+      return 'engine.short.exploitation'
     case 'installation':
-      return 'Persistence was established.'
+      return 'engine.short.installation'
     case 'c2':
-      return 'Command and control was active.'
+      return 'engine.short.c2'
     case 'actions':
-      return 'The objective was reached.'
+      return 'engine.short.actions'
     default:
-      return 'Attack progressed.'
+      return 'engine.short.fallback'
   }
 }
 
 export function noDefenseRun(objective: ObjectiveId): AttackRun {
   const byStage: Record<string, string> = {
-    recon: 'Passive reconnaissance collected public information.',
-    weaponization: 'A targeted phishing message was prepared.',
-    delivery: 'The phishing email reached Alice. She opened it.',
-    exploitation: 'Stolen credentials accepted. Initial access obtained.',
-    installation: 'Persistence active.',
-    c2: 'Command and control established.',
+    recon: 'engine.reconPassed',
+    weaponization: 'engine.weaponizationPrepared',
+    delivery: 'engine.deliveryReached',
+    exploitation: 'engine.exploitPassed',
+    installation: 'engine.installPassed',
+    c2: 'engine.c2Passed',
     actions: OBJECTIVE_NOTE[objective],
   }
   const stages: StageResult[] = ['recon', 'weaponization', 'delivery', 'exploitation', 'installation', 'c2', 'actions'].map(
@@ -361,15 +318,15 @@ export function noDefenseRun(objective: ObjectiveId): AttackRun {
   }
 }
 
-export function stoppedAtLabel(run: AttackRun): string {
-  const labels: Record<string, string> = {
-    reconnaissance: 'Reconnaissance',
-    weaponization: 'Weaponization',
-    delivery: 'Delivery',
-    exploitation: 'Initial access',
-    installation: 'Persistence',
-    c2: 'Command & Control',
-    actions: 'Actions on objectives',
+export function stoppedAtKey(run: AttackRun): string {
+  const keys: Record<string, string> = {
+    recon: 'engine.stoppedAt.recon',
+    weaponization: 'engine.stoppedAt.weaponization',
+    delivery: 'engine.stoppedAt.delivery',
+    exploitation: 'engine.stoppedAt.exploitation',
+    installation: 'engine.stoppedAt.installation',
+    c2: 'engine.stoppedAt.c2',
+    actions: 'engine.stoppedAt.actions',
   }
-  return run.stoppedAt ? labels[run.stoppedAt] : 'Never fully stopped'
+  return run.stoppedAt ? keys[run.stoppedAt] : 'engine.stoppedAt.never'
 }

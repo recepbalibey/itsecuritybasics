@@ -1,6 +1,8 @@
 import { Check, RotateCcw, Lock } from 'lucide-react'
-import { CONTROLS, PLACEMENT_LABEL, SECURITY_BUDGET } from '../data'
+import { SECURITY_BUDGET } from '../data'
 import { computeCost } from '../state'
+import { useI18n } from '../../../i18n'
+import { useLabCopy } from '../copy'
 import type { ControlId } from '../types'
 
 const PIPELINE = ['internet', 'email', 'employee', 'network', 'server', 'database'] as const
@@ -12,7 +14,9 @@ interface DefenseBuilderProps {
 }
 
 export function DefenseBuilder({ enabled, onToggle, onReset }: DefenseBuilderProps) {
-  const costMap = Object.fromEntries(CONTROLS.map((c) => [c.id, c.cost])) as Record<ControlId, number>
+  const { t } = useI18n()
+  const { controls, placements } = useLabCopy()
+  const costMap = Object.fromEntries(controls.map((c) => [c.id, c.cost])) as Record<ControlId, number>
   const spent = computeCost(enabled, costMap)
   const remaining = SECURITY_BUDGET - spent
 
@@ -20,24 +24,24 @@ export function DefenseBuilder({ enabled, onToggle, onReset }: DefenseBuilderPro
     <div className="stack-5">
       <div className="defhead">
         <div className="defhead__identity">
-          <span className="text-label muted">Security budget</span>
-          <span className="text-mono accent-text defhead__budget">{SECURITY_BUDGET} points</span>
-          <span className="muted">Simulation cost, not real-world prices.</span>
+          <span className="text-label muted">{t('labData.terms.budget')}</span>
+          <span className="text-mono accent-text defhead__budget">{t('labData.terms.budgetUnit', { n: SECURITY_BUDGET })}</span>
+          <span className="muted">{t('steps.defend.costNoteShort')}</span>
         </div>
-        <div className="defhead__meter" aria-label={`Remaining budget ${remaining} points`}>
-          <span className="text-label muted">Remaining</span>
+        <div className="defhead__meter" aria-label={t('steps.defend.budgetAria', { remaining })}>
+          <span className="text-label muted">{t('labData.terms.remaining')}</span>
           <span className={`text-mono defhead__remaining${remaining < 25 ? ' is-low' : ''}`}>
             {remaining}
           </span>
         </div>
-        <button type="button" className="iconbtn" onClick={onReset} aria-label="Clear all selected controls" disabled={enabled.length === 0}>
+        <button type="button" className="iconbtn" onClick={onReset} aria-label={t('steps.defend.clearAll')} disabled={enabled.length === 0}>
           <RotateCcw size={16} strokeWidth={1.5} />
         </button>
       </div>
 
       <div className="pipeline" aria-label="Where your defenses sit">
         {PIPELINE.map((placement, i) => {
-          const controlsHere = CONTROLS.filter((c) => c.placement === placement)
+          const controlsHere = controls.filter((c) => c.placement === placement)
           const enabledHere = controlsHere.filter((c) => enabled.includes(c.id))
           return (
             <div key={placement} className="pipeline__layer">
@@ -46,7 +50,7 @@ export function DefenseBuilder({ enabled, onToggle, onReset }: DefenseBuilderPro
                 <span className={`pipeline__dot${enabledHere.length > 0 ? ' is-active' : ''}`} aria-hidden>
                   {enabledHere.length > 0 ? <Check size={11} strokeWidth={2.2} /> : null}
                 </span>
-                <span className="pipeline__name">{PLACEMENT_LABEL[placement]}</span>
+                <span className="pipeline__name">{placements[placement]}</span>
                 {enabledHere.length > 0 ? (
                   <span className="pipeline__chips">
                     {enabledHere.map((c) => (
@@ -63,7 +67,7 @@ export function DefenseBuilder({ enabled, onToggle, onReset }: DefenseBuilderPro
       </div>
 
       <div className="controls">
-        {CONTROLS.map((c) => {
+        {controls.map((c) => {
           const isOn = enabled.includes(c.id)
           const tooExpensive = !isOn && c.cost > remaining
           return (
@@ -85,10 +89,10 @@ export function DefenseBuilder({ enabled, onToggle, onReset }: DefenseBuilderPro
                   {isOn ? (
                     <span className="control__trade">
                       <span className="text-label faint" style={{ color: 'var(--color-accent-bright)' }}>
-                        Stops
+                        {t('labData.terms.stage')}
                       </span>{' '}
                       <span className="muted">{c.stops}</span>
-                      <span className="text-label faint">Trade-off</span>{' '}
+                      <span className="text-label faint">{t('labData.terms.tradeoff')}</span>{' '}
                       <span className="muted">{c.limitation}</span>
                     </span>
                   ) : null}
@@ -98,7 +102,7 @@ export function DefenseBuilder({ enabled, onToggle, onReset }: DefenseBuilderPro
               {tooExpensive ? (
                 <span className="control__hint">
                   <Lock size={12} strokeWidth={2} aria-hidden />
-                  Costs {c.cost}, which exceeds your remaining budget of {remaining}.
+                  {t('steps.defend.tooExpensive', { cost: c.cost, remaining })}
                 </span>
               ) : null}
             </div>

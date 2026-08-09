@@ -80,6 +80,15 @@ export interface PhishChoice {
   attachment: 'invoice' | 'none'
 }
 
+export interface QuizQuestion {
+  id: number
+  scenario: string
+  question: string
+  options: string[]
+  answer: number
+  why: string
+}
+
 export type PersistenceId = 'startup' | 'account' | 'scheduled'
 
 export interface RearmChoice {

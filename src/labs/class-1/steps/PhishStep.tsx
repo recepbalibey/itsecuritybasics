@@ -3,6 +3,7 @@ import { Mail } from 'lucide-react'
 import { PHISH_ATTACHMENTS, PHISH_SENDERS, PHISH_SUBJECTS, phishRealism, PHISH_SUCCESS_REALISM } from '../engine'
 import { StepFrame, Callout } from '../components/StepFrame'
 import { Button } from '../../../design-system/Button'
+import { useI18n } from '../../../i18n'
 import type { PhishChoice } from '../types'
 
 interface PhishStepProps {
@@ -48,6 +49,7 @@ function ChoiceGroup({
 }
 
 export function PhishStep({ phish, onPhish, onContinue }: PhishStepProps) {
+  const { t } = useI18n()
   const [result, setResult] = useState<'ok' | 'fail' | null>(null)
   const realism = phishRealism(phish)
   const success = realism >= PHISH_SUCCESS_REALISM
@@ -56,17 +58,17 @@ export function PhishStep({ phish, onPhish, onContinue }: PhishStepProps) {
 
   return (
     <StepFrame
-      kicker="Step 03 · Initial access (Delivery)"
+      kicker={t('steps.phish.kicker')}
       phase="attacker"
-      title="Alice is your way in."
-      guidance="Reconnaissance showed you who works at NovaTech. Craft a phishing email convincing enough for Alice to open."
+      title={t('steps.phish.title')}
+      guidance={t('steps.phish.guidance')}
       footer={
         <div className="step-footer">
           {result === 'ok' ? (
-            <Button onClick={onContinue}>Continue</Button>
+            <Button onClick={onContinue}>{t('common.continue')}</Button>
           ) : result === 'fail' ? (
-            <span className="muted" style={{ fontSize: 13 }}>
-              Alice reported the message to IT. Improve the realism and send again.
+            <span className="muted" style={{ fontSize: 'var(--text-label)' }}>
+              {t('steps.phish.failedFooter')}
             </span>
           ) : null}
         </div>
@@ -75,28 +77,28 @@ export function PhishStep({ phish, onPhish, onContinue }: PhishStepProps) {
       <div className="phish">
         <div className="phish__build stack-4">
           <ChoiceGroup
-            label="From address"
+            label={t('steps.phish.sender')}
             options={PHISH_SENDERS.map((s) => ({ id: s.id, label: s.address }))}
             value={phish.sender}
             onChange={(v) => onPhish({ ...phish, sender: v as PhishChoice['sender'] })}
           />
           <ChoiceGroup
-            label="Subject"
-            options={PHISH_SUBJECTS.map((s) => ({ id: s.id, label: s.text }))}
+            label={t('steps.phish.subject')}
+            options={PHISH_SUBJECTS.map((s) => ({ id: s.id, label: t(s.textKey) }))}
             value={phish.subject}
             onChange={(v) => onPhish({ ...phish, subject: v as PhishChoice['subject'] })}
           />
           <ChoiceGroup
-            label="Attachment"
-            options={PHISH_ATTACHMENTS.map((s) => ({ id: s.id, label: s.text }))}
+            label={t('steps.phish.attachment')}
+            options={PHISH_ATTACHMENTS.map((s) => ({ id: s.id, label: t(s.textKey) }))}
             value={phish.attachment}
             onChange={(v) => onPhish({ ...phish, attachment: v as PhishChoice['attachment'] })}
           />
 
           <div className="realism">
             <div className="row-between">
-              <span className="text-label muted">Convincing?</span>
-              <span className="realism__score text-mono">{realism} / 3</span>
+              <span className="text-label muted">{t('steps.phish.convincing')}</span>
+              <span className="realism__score text-mono">{t('steps.phish.realism', { n: realism })}</span>
             </div>
             <div className="realism__dots" aria-hidden>
               {[0, 1, 2].map((i) => (
@@ -106,7 +108,7 @@ export function PhishStep({ phish, onPhish, onContinue }: PhishStepProps) {
           </div>
 
           <Button onClick={send} style={{ width: '100%' }}>
-            Send to Alice
+            {t('steps.phish.sendToAlice')}
           </Button>
         </div>
 
@@ -114,43 +116,37 @@ export function PhishStep({ phish, onPhish, onContinue }: PhishStepProps) {
           <div className="email-preview">
             <div className="email-preview__head row">
               <Mail size={15} strokeWidth={1.5} aria-hidden className="muted" />
-              <span className="text-label muted">Message preview</span>
+              <span className="text-label muted">{t('steps.phish.preview')}</span>
             </div>
             <dl className="email-preview__rows">
               <div className="email-preview__row">
-                <dt>From</dt>
+                <dt>{t('steps.phish.from')}</dt>
                 <dd className="text-mono">{PHISH_SENDERS.find((s) => s.id === phish.sender)?.address}</dd>
               </div>
               <div className="email-preview__row">
-                <dt>To</dt>
+                <dt>{t('steps.phish.to')}</dt>
                 <dd className="text-mono">alice@novatech.example</dd>
               </div>
               <div className="email-preview__row">
-                <dt>Subject</dt>
-                <dd>{PHISH_SUBJECTS.find((s) => s.id === phish.subject)?.text}</dd>
+                <dt>{t('steps.phish.subjectLabel')}</dt>
+                <dd>{t(PHISH_SUBJECTS.find((s) => s.id === phish.subject)?.textKey ?? '')}</dd>
               </div>
               {PHISH_ATTACHMENTS.find((s) => s.id === phish.attachment)?.id === 'invoice' ? (
                 <div className="email-preview__row">
-                  <dt>Attached</dt>
-                  <dd>invoice-nov.pdf</dd>
+                  <dt>{t('steps.phish.attached')}</dt>
+                  <dd>{t('steps.phish.invoiceFile')}</dd>
                 </div>
               ) : null}
             </dl>
           </div>
 
           {result === 'ok' ? (
-            <Callout label="Initial access obtained">
-              <p>
-                Alice opened the attachment and entered her credentials. The stolen password
-                works. You are inside NovaTech.
-              </p>
+            <Callout label={t('steps.phish.accessCallout')}>
+              <p>{t('steps.phish.accessBody')}</p>
             </Callout>
           ) : result === 'fail' ? (
-            <Callout label="The attack failed here" tone="neutral">
-              <p className="muted">
-                Alice recognised the message as suspicious and reported it. Not every phishing
-                email works. How believable the message is decides.
-              </p>
+            <Callout label={t('steps.phish.failCallout')} tone="neutral">
+              <p className="muted">{t('steps.phish.failBody')}</p>
             </Callout>
           ) : null}
         </div>

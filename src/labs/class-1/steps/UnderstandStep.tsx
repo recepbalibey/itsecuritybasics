@@ -1,18 +1,21 @@
 import { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
-import { ASSETS } from '../data'
 import { StepFrame, Callout } from '../components/StepFrame'
 import { SystemMap, AssetInspector } from '../components/SystemMap'
 import { Button } from '../../../design-system/Button'
+import { useLabCopy } from '../copy'
+import { useI18n } from '../../../i18n'
 
 interface UnderstandStepProps {
   onContinue: () => void
 }
 
 export function UnderstandStep({ onContinue }: UnderstandStepProps) {
+  const { t } = useI18n()
+  const { assets } = useLabCopy()
   const [selected, setSelected] = useState<string | null>(null)
   const [inspected, setInspected] = useState<string[]>([])
-  const visible = selected ? ASSETS.find((a) => a.id === selected) ?? null : null
+  const visible = selected ? assets.find((a) => a.id === selected) ?? null : null
 
   const select = (id: string) => {
     setSelected(id)
@@ -21,18 +24,18 @@ export function UnderstandStep({ onContinue }: UnderstandStepProps) {
 
   return (
     <StepFrame
-      kicker="Step 01 · Understand NovaTech"
+      kicker={t('steps.understand.kicker')}
       phase="attacker"
-      title="This is the system you need to protect."
-      guidance="NovaTech is a small technology company. Inspect the assets to understand what security means here. Every screen answers one question."
+      title={t('steps.understand.title')}
+      guidance={t('steps.understand.guidance')}
       footer={
         <div className="row">
           <Button onClick={onContinue} disabled={inspected.length < 3}>
-            Continue
+            {t('common.continue')}
             <ArrowRight size={16} strokeWidth={1.75} aria-hidden />
           </Button>
-          <span className="muted" style={{ fontSize: 13 }}>
-            Inspect at least three assets to continue.
+          <span className="muted" style={{ fontSize: 'var(--text-label)' }}>
+            {t('steps.understand.continueHint')}
           </span>
         </div>
       }
@@ -40,16 +43,15 @@ export function UnderstandStep({ onContinue }: UnderstandStepProps) {
       <div className="understand">
         <div className="understand__map">
           <div className="understand__status panel panel--inset">
-            <span className="text-label muted">NovaTech · current security</span>
+            <span className="text-label muted">{t('steps.understand.weakLabel')}</span>
             <span className="text-mono accent-text" style={{ fontSize: 26, fontWeight: 600 }}>
-              Weak
+              {t('steps.understand.weak')}
             </span>
-            <span className="muted">No perimeter, no monitoring, shared admin accounts.</span>
+            <span className="muted">{t('steps.understand.weakNote')}</span>
           </div>
-          <SystemMap assets={ASSETS} selected={selected} onSelect={select} />
-          <p className="muted" style={{ fontSize: 13 }}>
-            The map is conceptual. Assets connect through the internal network you see between
-            the zones.
+          <SystemMap assets={assets} selected={selected} onSelect={select} />
+          <p className="muted" style={{ fontSize: 'var(--text-label)' }}>
+            {t('steps.understand.mapNote')}
           </p>
         </div>
         <div className="understand__side">
@@ -57,27 +59,20 @@ export function UnderstandStep({ onContinue }: UnderstandStepProps) {
             <AssetInspector asset={visible} onClose={() => setSelected(null)} />
           ) : (
             <div className="state-block state-block--tall">
-              <span className="text-label accent-text">Inspect an asset</span>
-              <p className="muted">
-                Click an asset on the map to see why it matters and how losing it would hurt NovaTech.
-              </p>
+              <span className="text-label accent-text">{t('steps.understand.stateTitle')}</span>
+              <p className="muted">{t('steps.understand.stateBody')}</p>
             </div>
           )}
           {inspected.length >= 3 ? (
-            <Callout label="Understand · CIA triad">
-              <p className="muted">
-                Security is often described by three properties. You will see them on every asset:
-              </p>
+            <Callout label={t('steps.understand.ciaCallout')}>
+              <p className="muted">{t('steps.understand.ciaLead')}</p>
               <ul className="cia-list">
-                <li>
-                  <strong>Confidentiality</strong>: who can see the data?
-                </li>
-                <li>
-                  <strong>Integrity</strong>: who can change the data?
-                </li>
-                <li>
-                  <strong>Availability</strong>: can legitimate users access it?
-                </li>
+                {(['confidentiality', 'integrity', 'availability'] as const).map((k) => (
+                  <li key={k}>
+                    <strong>{t(`labData.terms.c.${['confidentiality', 'integrity', 'availability'].indexOf(k)}`)}</strong>:{' '}
+                    {t(`labData.terms.cHint.${k}`)}
+                  </li>
+                ))}
               </ul>
             </Callout>
           ) : null}

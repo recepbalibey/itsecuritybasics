@@ -1,4 +1,4 @@
-/* Pages — landing, classes */
+/* Pages: landing, classes */
 .page {
   padding: var(--space-7) 0 var(--space-8);
   flex: 1;
@@ -27,12 +27,12 @@
 }
 
 .landing__title {
-  font-size: clamp(34px, 6vw, 56px);
+  font-size: clamp(calc(34px * var(--font-scale)), 6vw, calc(56px * var(--font-scale)));
 }
 
 .landing__lead {
   max-width: 560px;
-  font-size: 17px;
+  font-size: calc(17px * var(--font-scale));
   line-height: 1.6;
 }
 

@@ -29,7 +29,7 @@ function persist(p: StudentProgress) {
   try {
     window.localStorage.setItem(KEY, JSON.stringify(p))
   } catch {
-    /* storage unavailable — progress stays in memory */
+    /* storage unavailable: progress stays in memory */
   }
 }
 

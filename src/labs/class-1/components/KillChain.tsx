@@ -1,5 +1,5 @@
 import { Check, X, ArrowDown } from 'lucide-react'
-import { KILL_STAGES } from '../data'
+import { useLabCopy } from '../copy'
 import type { KillStageId } from '../types'
 
 export type StageState = 'done' | 'current' | 'blocked' | 'future'
@@ -20,9 +20,10 @@ interface KillChainProps {
 }
 
 export function KillChain({ states, compact }: KillChainProps) {
+  const { stages } = useLabCopy()
   return (
     <ol className={`killchain${compact ? ' killchain--compact' : ''}`}>
-      {KILL_STAGES.map((s, i) => {
+      {stages.map((s, i) => {
         const st = states[s.id] ?? 'future'
         return (
           <li key={s.id} className={`killchain__stage ${stateOf(st)}`}>

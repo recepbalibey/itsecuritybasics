@@ -12,10 +12,11 @@ body,
 
 body {
   margin: 0;
-  background: var(--color-base);
+  background: radial-gradient(1200px 600px at 50% -10%, var(--bg-glow) 0%, transparent 60%),
+    var(--color-base);
   color: var(--color-text);
   font-family: var(--font-sans);
-  font-size: var(--text-body);
+  font-size: calc(var(--text-body) * var(--font-scale));
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -59,16 +60,16 @@ button {
   outline: none;
 }
 
-/* Typography scale */
+/* Typography scale (scales with the --font-scale preference) */
 .text-hero {
-  font-size: var(--text-hero);
+  font-size: calc(var(--text-hero) * var(--font-scale));
   font-weight: var(--weight-semibold);
   line-height: 1.12;
   letter-spacing: -0.02em;
 }
 
 .text-section {
-  font-size: var(--text-section);
+  font-size: calc(var(--text-section) * var(--font-scale));
   font-weight: var(--weight-semibold);
   line-height: 1.3;
   letter-spacing: -0.01em;
@@ -76,7 +77,7 @@ button {
 
 .text-label {
   font-family: var(--font-mono);
-  font-size: var(--text-label);
+  font-size: calc(var(--text-label) * var(--font-scale));
   font-weight: var(--weight-semibold);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -84,7 +85,7 @@ button {
 
 .text-mono {
   font-family: var(--font-mono);
-  font-size: var(--text-mono);
+  font-size: calc(var(--text-mono) * var(--font-scale));
 }
 
 .muted {
@@ -187,6 +188,63 @@ button {
   50% {
     opacity: 0.9;
   }
+}
+
+/* Tasteful hologram effect for surfaces flagged as hologram zones.
+   The reduced-motion guard below kills the scan sweep while keeping
+   the static glow and hover lift (both subtle, no motion required). */
+.hologram-zone {
+  position: relative;
+}
+
+.hologram-zone::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(circle, var(--dot-grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.hologram-zone::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(180deg, transparent 0%, var(--color-accent-glow) 50%, transparent 100%);
+  background-size: 100% 300%;
+  opacity: 0.5;
+  animation: hologram-scan 7s linear infinite;
+}
+
+.hologram-zone > * {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes hologram-scan {
+  0% {
+    background-position: 0 -100%;
+  }
+  100% {
+    background-position: 0 200%;
+  }
+}
+
+/* Hover lift + glow for primary interactive surfaces */
+.hover-lift {
+  transition: border-color var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.hover-lift:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 1px var(--color-accent-border), 0 10px 32px -16px var(--color-accent-glow);
 }
 
 @media (prefers-reduced-motion: reduce) {
