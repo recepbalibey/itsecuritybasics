@@ -1,0 +1,172 @@
+/* Design system — progress, skeleton, states, event log */
+.progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.progress__bars {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+}
+
+.progress__bar {
+  height: 2px;
+  flex: 1;
+  border-radius: 2px;
+  background: var(--color-border-strong);
+  opacity: 0.5;
+  transition: background var(--dur-med) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+}
+
+.progress__bar.is-on {
+  background: var(--color-accent-border);
+  opacity: 1;
+}
+
+.progress__bar.is-current {
+  background: var(--color-accent);
+}
+
+.progress__count {
+  color: var(--color-text-faint);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+/* Loading bars */
+.progress-bar {
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.progress-bar__fill {
+  height: 100%;
+  background: var(--color-accent);
+  transition: width 0.4s var(--ease-out), background 0.3s var(--ease-out);
+}
+
+/* Skeleton */
+.skeleton {
+  display: inline-block;
+  background: var(--color-surface-2);
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+/* State blocks */
+.state-block {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: var(--space-3);
+  padding: var(--space-7) var(--space-5);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius);
+  background: var(--color-base-deep);
+}
+
+.state-block__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text-muted);
+}
+
+.completion {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: var(--space-3);
+  padding: var(--space-7) var(--space-5);
+  border: 1px solid var(--color-accent-border);
+  border-radius: var(--radius);
+  background: var(--color-accent-soft);
+}
+
+.completion--compact {
+  padding: var(--space-5);
+  justify-items: start;
+  text-align: left;
+}
+
+.completion__badge {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  animation: success-pop 0.4s var(--ease-out);
+}
+
+/* Event log (terminal-style panel) */
+.event-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  line-height: 1.7;
+}
+
+.event-log--empty {
+  padding: var(--space-4);
+  color: var(--color-text-faint);
+  font-size: 13px;
+}
+
+.event-log__line {
+  display: grid;
+  grid-template-columns: 52px 64px 1fr;
+  gap: var(--space-2);
+  padding: 2px 0;
+  border-bottom: 1px solid rgba(237, 243, 249, 0.04);
+}
+
+.event-log__line:last-child {
+  border-bottom: none;
+}
+
+.event-log__level {
+  color: var(--color-text-faint);
+  font-weight: var(--weight-semibold);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+.event-log__time {
+  color: var(--color-text-faint);
+}
+
+.event-log__line--warn .event-log__level,
+.event-log__line--warn .event-log__msg {
+  color: var(--color-accent-bright);
+}
+
+.event-log__line--alert .event-log__level,
+.event-log__line--alert .event-log__msg {
+  color: var(--color-accent);
+}
+
+.event-log__line--ok .event-log__level,
+.event-log__line--ok .event-log__msg {
+  color: var(--color-accent-bright);
+}
+
+.event-log__msg {
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

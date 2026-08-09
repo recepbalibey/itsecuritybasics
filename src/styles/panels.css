@@ -1,0 +1,108 @@
+/* Design system — panels */
+.panel {
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+}
+
+.panel--flat {
+  background: transparent;
+  border: none;
+}
+
+.panel--elevated {
+  background: var(--color-surface);
+}
+
+.panel--inset {
+  background: var(--color-base-deep);
+}
+
+.panel--glass {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  backdrop-filter: blur(14px) saturate(1.1);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.panel-body {
+  padding: var(--space-5);
+}
+
+/* Status chip */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 13px;
+}
+
+.status--accent {
+  color: var(--color-accent-bright);
+}
+
+.status--blocked {
+  color: var(--color-accent-bright);
+}
+
+.status--muted {
+  color: var(--color-text-faint);
+}
+
+.status--neutral {
+  color: var(--color-text-muted);
+}
+
+/* Tag chips */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 24px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.tag--high,
+.tag--accent {
+  color: var(--color-accent-bright);
+  border-color: var(--color-accent-border);
+  background: var(--color-accent-soft);
+}
+
+.tag--medium {
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+.tag--protected,
+.tag--active {
+  color: var(--color-accent-bright);
+  border-color: var(--color-accent-border);
+  background: var(--color-accent-soft);
+}
+
+.tag--compromised {
+  color: var(--color-accent-bright);
+  border-color: var(--color-accent-border);
+  background: var(--color-accent-soft);
+}
+
+.tag--low {
+  color: var(--color-text-faint);
+}
