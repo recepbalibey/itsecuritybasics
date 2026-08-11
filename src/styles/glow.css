@@ -1,0 +1,175 @@
+/* Glow layer — light sweeps, heading lines, input rings, badge sparks. */
+
+/* ---- Card light sweep on hover ---- */
+
+@keyframes light-sweep {
+  0% { transform: translateX(-150%) skewX(-20deg); opacity: 0; }
+  20% { opacity: .4; }
+  80% { opacity: .4; }
+  100% { transform: translateX(250%) skewX(-20deg); opacity: 0; }
+}
+
+.c2-panel,
+.c4-card,
+.c5-case,
+.c6-alert,
+.c8-role-card,
+.c8-profile__chip {
+  position: relative;
+  overflow: hidden;
+}
+
+.c2-panel > .light-sweep,
+.c4-card > .light-sweep,
+.c5-case > .light-sweep,
+.c6-alert > .light-sweep,
+.c8-role-card > .light-sweep,
+.c8-profile__chip > .light-sweep {
+  display: none;
+}
+
+.c2-panel:hover::after,
+.c4-card:hover::after,
+.c5-case:hover::after,
+.c6-alert:hover::after,
+.c8-profile__chip:hover::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-accent-glow) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+  animation: light-sweep .8s var(--ease-out) both;
+}
+
+/* Note: c8-role-card already has ::after from card-breathe, skip it */
+
+/* ---- Section heading: accent line that draws in ---- */
+
+.step-head h2::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--color-accent);
+  box-shadow: 0 0 8px var(--color-accent-glow);
+  animation: heading-line .5s var(--ease-out) both;
+}
+
+.step-head h2 {
+  position: relative;
+}
+
+@keyframes heading-line {
+  from { width: 0; opacity: 0; }
+  to { width: 48px; opacity: 1; }
+}
+
+/* ---- Input focus: expanding ring ---- */
+
+.input:focus {
+  box-shadow:
+    0 0 0 1px var(--color-accent-border),
+    0 0 0 4px var(--color-accent-soft),
+    0 0 20px -4px var(--color-accent-glow);
+  transition: box-shadow .25s var(--ease-out);
+}
+
+/* ---- Status accent: glow spark ---- */
+
+.status--accent {
+  text-shadow: 0 0 8px var(--color-accent-glow);
+}
+
+/* ---- Completion badge: rotating glow ---- */
+
+.completion__badge {
+  position: relative;
+}
+
+.completion__badge::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: conic-gradient(
+    from 0deg,
+    var(--color-accent-glow) 0deg,
+    transparent 90deg,
+    transparent 180deg,
+    var(--color-accent-glow) 270deg,
+    transparent 360deg
+  );
+  mask: radial-gradient(circle, transparent 50%, #000 51%);
+  -webkit-mask: radial-gradient(circle, transparent 50%, #000 51%);
+  animation: rotate-glow 4s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rotate-glow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ---- Tag hover: subtle scale + glow ---- */
+
+.tag--accent:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 12px -2px var(--color-accent-glow);
+}
+
+/* ---- Progress bar fill: animated gradient ---- */
+
+.progress__bar.is-on,
+.progress__bar.is-current {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-accent) 0%,
+    var(--color-accent-bright) 50%,
+    var(--color-accent) 100%
+  );
+  background-size: 200% 100%;
+  animation: bar-gradient 3s linear infinite;
+}
+
+@keyframes bar-gradient {
+  from { background-position: 0% 0%; }
+  to { background-position: 200% 0%; }
+}
+
+/* ---- Rail item: hover accent underline ---- */
+
+.c2-rail__item:hover::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 6px; right: 6px;
+  height: 1px;
+  background: var(--color-accent-border);
+  border-radius: 1px;
+}
+
+/* ---- Soften on small screens ---- */
+
+@media (max-width: 640px) {
+  .completion__badge::after { animation: none; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c2-panel:hover::after, .c4-card:hover::after,
+  .c5-case:hover::after, .c6-alert:hover::after,
+  .c8-profile__chip:hover::after { animation: none; opacity: 0; }
+  .completion__badge::after { animation: none; }
+  .progress__bar.is-on, .progress__bar.is-current { animation: none; }
+}

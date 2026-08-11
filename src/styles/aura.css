@@ -1,0 +1,181 @@
+/* Aura layer — floating icons, click pulse, gradient borders, glow trails. */
+
+/* ---- Floating animation on important icons ---- */
+
+.completion__badge svg,
+.status--accent svg,
+.c2-heroq svg,
+.c4-heroq svg {
+  animation: float-gentle 4s var(--ease-out) infinite;
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* ---- Click pulse ring on buttons ---- */
+
+.btn:active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--color-accent);
+  animation: click-pulse .4s var(--ease-out) both;
+  pointer-events: none;
+}
+
+@keyframes click-pulse {
+  0% { opacity: .6; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.15); }
+}
+
+/* ---- Gradient shimmer border on skill matrix cells ---- */
+
+.c8-skill-matrix__table td:hover {
+  background: var(--color-accent-soft);
+  box-shadow: inset 0 0 0 1px var(--color-accent-border);
+}
+
+.c8-skill__lvl.strong {
+  text-shadow: 0 0 6px var(--color-accent-glow);
+}
+
+/* ---- Rail current step: glow trail underneath ---- */
+
+.c2-rail__item.is-current::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 8px var(--color-accent-glow);
+  animation: dot-breathe 1.5s var(--ease-out) infinite;
+}
+
+@keyframes dot-breathe {
+  0%, 100% { opacity: .5; transform: translateX(-50%) scale(1); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.5); }
+}
+
+/* ---- Accent text hover: subtle shimmer ---- */
+
+.accent-text,
+.c4-meta__val,
+.text-mono.accent-text {
+  position: relative;
+}
+
+.accent-text:hover::after,
+.c4-meta__val:hover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--color-accent-glow), transparent);
+  background-size: 200% 100%;
+  animation: text-shimmer-hover 1s linear both;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  opacity: .3;
+}
+
+@keyframes text-shimmer-hover {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* ---- Liquid glass on hover for panels ---- */
+
+.c2-panel:hover {
+  background-image: linear-gradient(
+    135deg,
+    var(--color-surface) 0%,
+    var(--color-surface-2) 50%,
+    var(--color-surface) 100%
+  );
+  background-size: 200% 200%;
+  animation: liquid-shift 3s var(--ease-out) infinite;
+}
+
+@keyframes liquid-shift {
+  0%, 100% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+}
+
+/* ---- Concept card: 3D pop on open ---- */
+
+.c4-card.is-open {
+  transform: perspective(400px) rotateX(3deg) translateZ(10px);
+  box-shadow:
+    0 8px 24px -8px rgba(0,0,0,.4),
+    0 0 0 1px var(--color-accent-border),
+    0 0 28px -8px var(--color-accent-glow);
+}
+
+/* ---- Result card: glow emission ---- */
+
+.c8-result__card,
+.completion {
+  animation: result-glow 3s var(--ease-out) infinite;
+}
+
+@keyframes result-glow {
+  0%, 100% { box-shadow: 0 0 0 1px var(--color-accent-border), 0 0 20px -8px var(--color-accent-glow); }
+  50% { box-shadow: 0 0 0 1px var(--color-accent-border), 0 0 36px -10px var(--color-accent-glow); }
+}
+
+/* ---- Form label: accent dot on focus ---- */
+
+.field:focus-within .text-label {
+  color: var(--color-accent-bright);
+  transition: color .2s var(--ease-out);
+}
+
+.field:focus-within .text-label::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  margin-right: 6px;
+  box-shadow: 0 0 4px var(--color-accent-glow);
+  animation: dot-appear .2s var(--ease-out) both;
+}
+
+@keyframes dot-appear {
+  from { opacity: 0; transform: scale(0); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ---- Secondary button: accent ghost on hover ---- */
+
+.btn--secondary:hover:not(:disabled) {
+  background-image: linear-gradient(135deg, transparent 0%, var(--color-accent-soft) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: ghost-slide .6s var(--ease-out) both;
+}
+
+@keyframes ghost-slide {
+  from { background-position: 200% 0; }
+  to { background-position: 0% 0; }
+}
+
+/* ---- Soften on small screens ---- */
+@media (max-width: 640px) {
+  .c2-panel:hover { animation: none; background-image: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .completion__badge svg, .status--accent svg,
+  .c2-heroq svg, .c4-heroq svg { animation: none; }
+  .c2-rail__item.is-current::after { animation: none; }
+  .c2-panel:hover { animation: none; background-image: none; }
+  .c8-result__card, .completion { animation: none; }
+  .btn:active::after { animation: none; }
+}

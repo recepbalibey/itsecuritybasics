@@ -27,6 +27,9 @@ import './styles/fx.css'
 import './styles/polish.css'
 import './styles/premium.css'
 import './styles/grain.css'
+import './styles/glow.css'
+import './styles/spark.css'
+import './styles/aura.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

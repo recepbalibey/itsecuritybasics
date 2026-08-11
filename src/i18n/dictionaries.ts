@@ -59,7 +59,7 @@ export const en: Dict = {
       eyebrow: 'Interactive security laboratory',
       titleA: 'Learn security by',
       titleB: 'interacting with it.',
-      lead: 'IT Security Basics is a bachelor’s course in which you don’t just read about attacks. You run them, watch them fail, and fix the systems they break.',
+      lead: 'Don’t just read about cyber attacks and security topics in theory. You run them here, watch them fail, and fix the systems they break.',
       factClasses: '{n} classes',
       factSims: 'Interactive simulations',
       factConcepts: 'Real security concepts',
@@ -91,7 +91,7 @@ export const en: Dict = {
     about: {
       eyebrow: 'About',
       title: 'What is this playground?',
-      p1: 'IT Security Basics Playground is an interactive laboratory for the bachelor’s course “IT Security Basics”. Instead of slides, each class is a simulation you can touch.',
+      p1: 'IT Security Basics Playground is an interactive laboratory. Instead of slides, each class is a simulation you can touch.',
       p2: 'You run attacks against a fictional company, watch them succeed or fail, decide where to place defenses, and see the consequences of your decisions. Concepts become memorable because you experienced them.',
       p3: 'Everything here is fictional and self-contained. No real systems are scanned, no real phishing is sent, and no code is executed. All attacks are simulations.',
       designLabel: 'Design',

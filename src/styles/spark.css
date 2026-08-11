@@ -1,0 +1,141 @@
+/* Spark layer — 3D tilt, spring bounce, parallax shift, sheen text. */
+
+/* ---- 3D tilt perspective on class rows ---- */
+
+.classrow {
+  transform-style: preserve-3d;
+  perspective: 600px;
+}
+
+.classrow:hover {
+  transform: translateY(-2px) rotateX(2deg) rotateY(-1deg);
+  box-shadow:
+    -4px 8px 20px -8px rgba(0,0,0,.4),
+    0 0 0 1px var(--color-accent-border),
+    0 0 24px -10px var(--color-accent-glow);
+}
+
+.classrow__num {
+  transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+}
+
+.classrow:hover .classrow__num {
+  transform: translateZ(20px) scale(1.05);
+  box-shadow: 0 4px 12px -4px var(--color-accent-glow);
+}
+
+/* ---- Spring bounce on expand panels ---- */
+
+.c2-expand__body {
+  animation: spring-open .5s var(--ease-out) both;
+}
+
+@keyframes spring-open {
+  0% { opacity: 0; transform: translateY(-8px) scaleY(.9); }
+  60% { transform: translateY(2px) scaleY(1.02); }
+  100% { opacity: 1; transform: translateY(0) scaleY(1); }
+}
+
+/* ---- Sheen text on hero headings ---- */
+
+.text-hero {
+  background: linear-gradient(
+    120deg,
+    var(--color-text) 0%,
+    var(--color-text) 30%,
+    var(--color-accent-bright) 50%,
+    var(--color-text) 70%,
+    var(--color-text) 100%
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: sheen-text 6s var(--ease-out) infinite;
+}
+
+@keyframes sheen-text {
+  0%, 100% { background-position: 100% 0; }
+  50% { background-position: 0% 0; }
+}
+
+/* ---- Drawer items: slide-in stagger ---- */
+
+.drawer__item {
+  animation: drawer-slide .4s var(--ease-out) both;
+}
+
+.drawer__item:nth-child(1) { animation-delay: .03s; }
+.drawer__item:nth-child(2) { animation-delay: .06s; }
+.drawer__item:nth-child(3) { animation-delay: .09s; }
+.drawer__item:nth-child(4) { animation-delay: .12s; }
+.drawer__item:nth-child(5) { animation-delay: .15s; }
+.drawer__item:nth-child(6) { animation-delay: .18s; }
+.drawer__item:nth-child(7) { animation-delay: .21s; }
+.drawer__item:nth-child(8) { animation-delay: .24s; }
+
+@keyframes drawer-slide {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ---- Accordion chevron: accent on open ---- */
+
+.c2-expand__chevron {
+  transition: transform .35s var(--ease-out), color .25s var(--ease-out);
+}
+
+.c2-expand__toggle[aria-expanded='true'] .c2-expand__chevron {
+  color: var(--color-accent-bright);
+  filter: drop-shadow(0 0 6px var(--color-accent-glow));
+}
+
+/* ---- Code/mono blocks: subtle inner shadow ---- */
+
+code, pre {
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.15);
+}
+
+/* ---- Score bar fill: growing from zero ---- */
+
+.c4-score__fill,
+.c8-result__skill {
+  animation: bar-grow .8s var(--ease-out) both;
+}
+
+@keyframes bar-grow {
+  from { width: 0 !important; }
+}
+
+/* ---- Checkbox custom styling ---- */
+
+input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+  transition: transform .15s var(--ease-out);
+}
+
+input[type='checkbox']:checked {
+  transform: scale(1.1);
+}
+
+input[type='checkbox']:hover {
+  filter: drop-shadow(0 0 4px var(--color-accent-glow));
+}
+
+/* ---- Soften on small screens ---- */
+
+@media (max-width: 640px) {
+  .text-hero {
+    background: none;
+    -webkit-text-fill-color: var(--color-text);
+  }
+  .classrow:hover { transform: translateY(-1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-hero { animation: none; -webkit-text-fill-color: var(--color-text); }
+  .c2-expand__body, .drawer__item, .c4-score__fill { animation: none; }
+}

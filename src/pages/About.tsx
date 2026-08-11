@@ -28,8 +28,8 @@ export function About() {
           </div>
           <div className="about-arch__bottom" style={{ textAlign: 'center', marginTop: 'var(--space-4)' }}>
             <span className="tag tag--accent">localStorage persistence</span>
-            <span className="tag" style={{ marginLeft: 4 }}>EN + DE i18n</span>
-            <span className="tag" style={{ marginLeft: 4 }}>222 automated tests</span>
+            <span className="tag" style={{ marginLeft: 4 }}>EN + DE support</span>
+            <span className="tag" style={{ marginLeft: 4 }}>Ongoing updates</span>
           </div>
         </div>
 
@@ -40,7 +40,7 @@ export function About() {
         </div>
 
         <div style={{ marginTop: 'var(--space-6)', textAlign: 'center' }}>
-          <span className="text-label muted">Built for the bachelor's course IT Security Basics</span>
+          <span className="text-label muted">Built for learning</span>
         </div>
       </div>
     </div>
