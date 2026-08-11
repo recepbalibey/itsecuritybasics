@@ -42,6 +42,10 @@ export function HashLab({ num, isDone, onComplete }: HashLabProps) {
           <p className="muted">{t('c2.hash.questionBody')}</p>
         </Callout>
 
+        <Callout tone="neutral" label="How to complete: 4 phases">
+          <p className="muted">1. Hash two near-identical inputs, 2. Observe the avalanche effect, 3. Click the one-way explanation, 4. Hash a file. Scroll through all four sections below.</p>
+        </Callout>
+
         <HashCore
           onHashed={() => {
             setCoreDone(true)

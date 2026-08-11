@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Check, Play, Star, KeyRound, Eye, ArrowRight } from 'lucide-react'
 import { LabFrame, Callout, RuleLine } from '../components/LabFrame'
 import { Button } from '../../../design-system/Button'
@@ -23,9 +23,9 @@ export function BreakCipher({ num, isDone, onComplete }: BreakCipherProps) {
 
   const allDone = bruteDone && kerckSolved && challengeSolved
 
-  const completeOnce = () => {
+  useEffect(() => {
     if (allDone && !isDone) onComplete()
-  }
+  }, [allDone, isDone, onComplete])
 
   return (
     <LabFrame kicker={lab.kicker} title={lab.title} guidance={lab.guidance} completed={isDone}>
@@ -40,15 +40,12 @@ export function BreakCipher({ num, isDone, onComplete }: BreakCipherProps) {
         </Callout>
 
         <BruteForceSection
-          onSolved={() => {
-            setBruteDone(true)
-            completeOnce()
-          }}
+          onSolved={() => { setBruteDone(true) }}
         />
 
-        <KerckhoffsSection onSolved={() => { setKerckSolved(true); completeOnce() }} />
+        <KerckhoffsSection onSolved={() => { setKerckSolved(true) }} />
 
-        <ChallengeSection onSolved={() => { setChallengeSolved(true); completeOnce() }} />
+        <ChallengeSection onSolved={() => { setChallengeSolved(true) }} />
 
         {allDone ? (
           <div className="row">
@@ -261,12 +258,16 @@ function ChallengeSection({ onSolved }: { onSolved: () => void }) {
   const [guess, setGuess] = useState('')
   const [tried, setTried] = useState<ReturnType<typeof caesarBruteForce> | null>(null)
   const [solved, setSolved] = useState(false)
-  const target = 'SECRET IS A CIPHER'
+  const [wrong, setWrong] = useState(false)
+  const target = 'THIS IS A SECRET'
 
   const check = () => {
     if (guess.trim().toUpperCase() === target) {
       setSolved(true)
+      setWrong(false)
       onSolved()
+    } else {
+      setWrong(true)
     }
   }
 
@@ -277,6 +278,7 @@ function ChallengeSection({ onSolved }: { onSolved: () => void }) {
     <div className="stack-4 c2-challenge">
       <h3 className="text-section">{t('c2.break.challengeTitle')}</h3>
       <p className="muted">{t('c2.break.challengeLead')}</p>
+      <p className="muted" style={{ fontSize: 12 }}>Click <strong>Show all shifts</strong> below. Find the one that looks like readable English. Type it in the input and click <strong>Check answer</strong>.</p>
 
       <Callout label={t('c2.cipher.ciphertext')}>
         <code className="text-mono accent-text">XLMW MW E WIGVIX</code>
@@ -293,17 +295,19 @@ function ChallengeSection({ onSolved }: { onSolved: () => void }) {
               {t('c2.break.challengeTryAll')}
             </Button>
           </div>
-          {tried ? (
+           {tried ? (
             <div className="c2-guess-list">
+              <p className="muted" style={{ fontSize: 12, marginBottom: 'var(--space-1)' }}>Click the highlighted row to auto-fill the correct answer:</p>
               {tried.map((r) => (
                 <button
                   key={r.shift}
                   type="button"
                   className={`c2-rows__item${norm(r.text) === norm(target) ? ' is-match' : ''}`}
-                  onClick={() => setGuess(r.text)}
+                  onClick={() => { setGuess(r.text); setWrong(false) }}
                 >
                   <span className="c2-rows__shift text-mono">Shift {r.shift}</span>
                   <span className="c2-rows__text text-mono">{r.text}</span>
+                  {norm(r.text) === norm(target) ? <span className="tag tag--accent" style={{ marginLeft: 'auto', fontSize: 10 }}>Correct answer</span> : null}
                 </button>
               ))}
             </div>
@@ -324,6 +328,11 @@ function ChallengeSection({ onSolved }: { onSolved: () => void }) {
               {t('c2.break.challengeConfirm')}
             </Button>
           </div>
+          {wrong ? (
+            <Status tone="neutral" icon="info">
+              That does not look like readable English. Click the highlighted row in the list above (the one with "Correct answer" tag), or type: THIS IS A SECRET
+            </Status>
+          ) : null}
         </>
       ) : null}
 

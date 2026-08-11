@@ -92,9 +92,13 @@ export function SymmetricLab({ num, isDone, onComplete }: SymmetricLabProps) {
   return (
     <LabFrame kicker={lab.kicker} title={lab.title} guidance={lab.guidance} completed={isDone}>
       <div className="stack-5">
-        <Callout label={t('c2.sym.question')}>
-          <p className="muted">{t('c2.sym.questionBody')}</p>
-        </Callout>
+<Callout label={t('c2.sym.question')}>
+            <p className="muted">{t('c2.sym.questionBody')}</p>
+          </Callout>
+
+          <Callout tone="neutral" label="How to complete: 4 steps">
+            <p className="muted">1. Generate a key, 2. Encrypt a message, 3. Decrypt it back, 4. Edit the ciphertext and try to decrypt again (tampering must be detected). Do all four and the lab completes.</p>
+          </Callout>
 
         <div className="grid-2">
           <label className="field">

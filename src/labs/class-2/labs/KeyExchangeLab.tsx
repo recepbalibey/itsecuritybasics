@@ -80,6 +80,10 @@ export function KeyExchangeLab({ num, isDone, onComplete }: KeyExchangeLabProps)
           <p className="muted">{t('c2.kex.problemBody')}</p>
         </Callout>
 
+        <Callout tone="neutral" label="How to complete">
+          <p className="muted">Run the key exchange simulation below. Watch Eve steal the key. Then answer the question at the bottom correctly.</p>
+        </Callout>
+
         <div className="c2-flow" aria-label={t('c2.kex.flowLabel')}>
           <div className="c2-flow__nodes">
             <FlowNode name="Alice" role={t('c2.kex.roleAlice')} active={active?.node === 'alice'} />

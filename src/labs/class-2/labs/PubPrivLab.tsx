@@ -27,6 +27,9 @@ export function PubPrivLab({ num, isDone, onComplete }: PubPrivLabProps) {
   return (
     <LabFrame kicker={lab.kicker} title={lab.title} guidance={lab.guidance} completed={isDone}>
       <div className="stack-5">
+        <Callout tone="neutral" label="How to complete: 2 experiments">
+          <p className="muted">1. Generate an RSA key pair and encrypt/decrypt a message, 2. Run the Diffie-Hellman key exchange. Both must be completed.</p>
+        </Callout>
         <KeyPairVisual />
         <ToyRsaSection onRoundTrip={() => { setRsaDone(true); completeOnce() }} />
         <RealVsToy />
