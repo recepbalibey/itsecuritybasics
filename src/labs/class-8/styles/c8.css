@@ -70,6 +70,12 @@
     box-shadow .22s var(--ease-out),
     transform .2s var(--ease-out),
     background .22s var(--ease-out);
+  animation: card-breathe 4s var(--ease-out) infinite;
+}
+
+@keyframes card-breathe {
+  0%, 100% { border-color: var(--color-border); }
+  50% { border-color: var(--color-accent-border); box-shadow: 0 2px 12px -6px var(--color-accent-glow); }
 }
 
 .c8-role-card:hover {
@@ -77,6 +83,7 @@
   box-shadow: 0 6px 22px -10px var(--color-accent-glow);
   transform: translateY(-2px);
   background: var(--color-surface-2);
+  animation: none;
 }
 
 .c8-role-card.is-explored {

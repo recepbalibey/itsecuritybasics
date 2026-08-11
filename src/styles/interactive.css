@@ -305,35 +305,76 @@ select.input {
 .c2-options__btn,
 .c2-quiz button,
 .c2-options button,
-.c3-pool__item {
+.c3-pool__item,
+.c6-packet__svc-pill {
   position: relative;
   transition: border-color .22s var(--ease-out),
     background .22s var(--ease-out),
     color .22s var(--ease-out),
     box-shadow .22s var(--ease-out),
     transform .18s var(--ease-out);
+  cursor: pointer;
+}
+
+/* Subtle breathe animation to draw attention to clickable answers */
+.c2-options__btn:not([aria-pressed='true']):not(.is-correct):not(.is-wrong):not(:disabled),
+.c3-pool__item:not(.is-taken):not(:disabled),
+.c6-packet__svc-pill:not(.is-selected):not(:disabled) {
+  animation: answer-breathe 3.5s var(--ease-out) infinite;
+}
+
+@keyframes answer-breathe {
+  0%, 100% { border-color: var(--color-border); }
+  50% { border-color: var(--color-accent-border); }
 }
 
 .c2-options__btn:hover:not(:disabled),
 .c2-quiz button:hover:not(:disabled),
-.c3-pool__item:hover:not(:disabled) {
+.c3-pool__item:hover:not(:disabled),
+.c6-packet__svc-pill:hover:not(:disabled) {
   border-color: var(--color-accent-border);
-  box-shadow: 0 3px 14px -6px var(--color-accent-glow);
-  transform: translateX(2px);
+  box-shadow: 0 4px 18px -8px var(--color-accent-glow);
+  transform: translateX(3px);
+  color: var(--color-accent-bright);
+}
+
+.c2-options__btn:active:not(:disabled),
+.c3-pool__item:active:not(:disabled),
+.c6-packet__svc-pill:active:not(:disabled) {
+  transform: translateX(3px) scale(.97);
 }
 
 .c2-options__btn[aria-pressed='true'],
-.c2-options__btn.is-correct,
-.c2-options__btn.is-wrong {
+.c3-pool__item.is-taken,
+.c6-packet__svc-pill.is-selected {
   border-color: var(--color-accent-border);
+  color: var(--color-accent-bright);
+  background: var(--color-accent-soft);
+  box-shadow: 0 0 8px -2px var(--color-accent-glow);
+  animation: none;
 }
 
-.c2-options__btn.is-correct {
+.c2-options__btn.is-correct,
+.c6-packet__svc-pill.is-correct {
   background: var(--color-accent-soft);
   color: var(--color-accent-bright);
-  box-shadow: 0 0 10px -2px var(--color-accent-glow);
+  border-color: var(--color-accent-border);
+  box-shadow: 0 0 14px -4px var(--color-accent-glow);
+  animation: answer-pop .4s var(--ease-out) both;
+}
+
+@keyframes answer-pop {
+  0% { transform: scale(.95); }
+  60% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+.c2-options__btn.is-wrong {
+  opacity: .4;
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .c2-options__btn, .c2-quiz button, .c3-pool__item { transition: none; }
+  .c2-options__btn, .c2-quiz button, .c3-pool__item,
+  .c6-packet__svc-pill { animation: none; transition: none; }
 }
