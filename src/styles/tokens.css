@@ -12,19 +12,24 @@
   --color-text: #edf3f8;
   --color-text-muted: rgba(237, 243, 249, 0.64);
   --color-text-faint: rgba(237, 243, 249, 0.48);
-  --color-accent: #d6a05c;
-  --color-accent-bright: #e0b880;
-  --color-accent-ink: #0c1117;
-  --color-accent-soft: rgba(214, 160, 92, 0.14);
-  --color-accent-border: rgba(214, 160, 92, 0.35);
-  --color-accent-glow: rgba(214, 160, 92, 0.25);
-  --glass-bg: rgba(18, 26, 35, 0.55);
-  --glass-border: rgba(237, 243, 249, 0.12);
+
+  /* ---- Accent (HSL-driven so the footer color bar can repoint it) ---- */
+  --accent-h: 36;
+  --accent-s: 55%;
+  --accent-l: 60%;
+  --color-accent: hsl(var(--accent-h) var(--accent-s) var(--accent-l));
+  --color-accent-bright: hsl(var(--accent-h) var(--accent-s) calc(var(--accent-l) + 14%));
+  --color-accent-ink: #0d1117;
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 16%, transparent);
+  --color-accent-border: color-mix(in srgb, var(--color-accent) 42%, transparent);
+  --color-accent-glow: color-mix(in srgb, var(--color-accent) 30%, transparent);
 
   /* ---- Chrome + ambience ---- */
   --header-bg: rgba(12, 17, 23, 0.72);
-  --bg-glow: rgba(214, 160, 92, 0.1);
+  --bg-glow: color-mix(in srgb, var(--color-accent) 10%, transparent);
   --dot-grid: rgba(237, 243, 249, 0.05);
+  --glass-bg: rgba(18, 26, 35, 0.55);
+  --glass-border: rgba(237, 243, 249, 0.12);
 
   /* ---- Typography ---- */
   --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
@@ -68,32 +73,64 @@
   --dur-med: 0.32s;
 }
 
-/* Light theme
-   Same accent, warm paper base. Tokens are only overridden where the
-   dark-to-light mapping is non-trivial; everything else inherits. */
+/* Light theme , warm paper, low glare, gentle contrast.
+   The accent stays HSL-driven; only its readable "bright" text tone is
+   deepened so warm hues keep contrast on ivory. */
 [data-theme='light'] {
   color-scheme: light;
 
-  --color-base: #eef1f4;
-  --color-base-deep: #e5e9ee;
-  --color-surface: #f8fafc;
-  --color-surface-2: #eef2f6;
-  --color-surface-elevated: #ffffff;
-  --color-border: rgba(12, 17, 23, 0.1);
-  --color-border-strong: rgba(12, 17, 23, 0.16);
-  --color-text: #16222e;
-  --color-text-muted: rgba(22, 34, 46, 0.66);
-  --color-text-faint: rgba(22, 34, 46, 0.48);
-  --color-accent: #d6a05c;
-  --color-accent-bright: #9a6e26;
-  --color-accent-ink: #16222e;
-  --color-accent-soft: rgba(190, 133, 60, 0.14);
-  --color-accent-border: rgba(176, 118, 44, 0.35);
-  --color-accent-glow: rgba(190, 133, 60, 0.3);
-  --glass-bg: rgba(248, 250, 252, 0.7);
-  --glass-border: rgba(12, 17, 23, 0.1);
+  --color-base: #f2eee3;
+  --color-base-deep: #e9e4d5;
+  --color-surface: #faf7ee;
+  --color-surface-2: #f2ecdc;
+  --color-surface-elevated: #fdfbf4;
+  --color-border: rgba(62, 54, 40, 0.1);
+  --color-border-strong: rgba(62, 54, 40, 0.16);
+  --color-text: #2e2b26;
+  --color-text-muted: rgba(46, 43, 38, 0.64);
+  --color-text-faint: rgba(46, 43, 38, 0.46);
+  --color-accent-bright: hsl(var(--accent-h) calc(var(--accent-s) + 6%) 40%);
+  --color-accent-ink: #12161b;
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 15%, transparent);
+  --color-accent-border: color-mix(in srgb, var(--color-accent) 42%, transparent);
+  --color-accent-glow: color-mix(in srgb, var(--color-accent) 20%, transparent);
+  --glass-bg: rgba(250, 247, 238, 0.62);
+  --glass-border: rgba(62, 54, 40, 0.1);
 
-  --header-bg: rgba(248, 250, 252, 0.82);
-  --bg-glow: rgba(190, 133, 60, 0.14);
-  --dot-grid: rgba(12, 17, 23, 0.06);
+  --header-bg: rgba(250, 247, 238, 0.8);
+  --bg-glow: color-mix(in srgb, var(--color-accent) 11%, transparent);
+  --dot-grid: rgba(62, 54, 40, 0.05);
+}
+
+/* Accent presets for the footer color bar.
+   Presets only repoint the HSL base; bright/soft/glow tokens derive from
+   it in both themes. */
+[data-accent='teal'] {
+  --accent-h: 175;
+  --accent-s: 46%;
+  --accent-l: 52%;
+}
+
+[data-accent='blue'] {
+  --accent-h: 212;
+  --accent-s: 55%;
+  --accent-l: 56%;
+}
+
+[data-accent='violet'] {
+  --accent-h: 262;
+  --accent-s: 50%;
+  --accent-l: 66%;
+}
+
+[data-accent='rose'] {
+  --accent-h: 6;
+  --accent-s: 60%;
+  --accent-l: 62%;
+}
+
+[data-accent='green'] {
+  --accent-h: 148;
+  --accent-s: 38%;
+  --accent-l: 50%;
 }

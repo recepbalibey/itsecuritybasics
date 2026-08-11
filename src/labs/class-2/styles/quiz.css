@@ -1,0 +1,66 @@
+/* Class 2 , quiz options */
+
+.c2-quiz {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.c2-quiz__q {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.c2-options {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.c2-options__opt {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  text-align: left;
+  color: var(--color-text);
+  transition: border-color var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out);
+}
+
+.c2-options__opt:hover:not(:disabled) {
+  border-color: var(--color-border-strong);
+}
+
+.c2-options__opt.is-correct {
+  border-color: var(--color-accent-border);
+  background: var(--color-accent-soft);
+}
+
+.c2-options__opt.is-wrong {
+  color: var(--color-text-faint);
+}
+
+.c2-options__mark {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  font-size: 11px;
+  color: var(--color-accent-bright);
+}
+
+.c2-decision-opt.is-picked {
+  border-color: var(--color-accent-border);
+  background: var(--color-accent-soft);
+}
+
+.c2-decision-opt.is-picked .c2-options__mark {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}

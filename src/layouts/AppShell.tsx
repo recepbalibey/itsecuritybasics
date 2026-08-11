@@ -4,7 +4,38 @@ import { Menu, X, Lock, FlaskConical, Compass, Moon, Sun } from 'lucide-react'
 import { CLASSES, TOTAL_CLASSES } from '../data/classes'
 import { useStudentProgress } from '../state/progress'
 import { usePreferences } from '../state/preferences'
+import { ACCENTS } from '../data/accents'
 import { useI18n, LANGS } from '../i18n'
+
+function AccentBar({ compact }: { compact?: boolean }) {
+  const { accent, setAccent } = usePreferences()
+  const { t } = useI18n()
+  return (
+    <div className={`accentbar${compact ? ' accentbar--compact' : ''}`} role="group" aria-label={t('app.accentLabel')}>
+      <span className="text-label faint" title={t('app.accentTitle')}>
+        {t('app.accentLabel')}
+      </span>
+      <div className="accentbar__swatches">
+        {ACCENTS.map((a) => {
+          const active = accent === a.id
+          return (
+            <button
+              key={a.id}
+              type="button"
+              className={`accentbar__swatch${active ? ' is-active' : ''}`}
+              onClick={() => setAccent(a.id)}
+              aria-label={t('app.accentAria', { name: a.id })}
+              aria-pressed={active}
+              title={a.id}
+            >
+              <span className="accentbar__dot" style={{ background: a.color }} aria-hidden />
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
 
 function Brand() {
   const { t } = useI18n()
@@ -222,10 +253,11 @@ export function AppShell() {
       </main>
 
       <footer className="shell__footer">
-        <div className="container row-between">
+        <div className="container row-between footer-row">
           <span className="muted" style={{ fontSize: 13 }}>
             {t('app.footerName')}
           </span>
+          <AccentBar compact />
           <span className="muted" style={{ fontSize: 13 }}>
             {t('app.footerSim')}
           </span>

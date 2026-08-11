@@ -27,6 +27,58 @@
   border-top: 1px solid var(--color-border);
   padding: var(--space-4) 0;
   margin-top: var(--space-8);
+  background: var(--color-surface-2);
+}
+
+.footer-row {
+  gap: var(--space-4);
+}
+
+/* Accent color bar (footer) */
+.accentbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.accentbar--compact .accentbar__swatches {
+  gap: 2px;
+}
+
+.accentbar__swatches {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.accentbar__swatch {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.accentbar__swatch:hover {
+  transform: translateY(-2px);
+}
+
+.accentbar__swatch.is-active {
+  border-color: var(--color-accent-border);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.accentbar__dot {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-strong);
 }
 
 .iconbtn {
@@ -92,6 +144,7 @@
 }
 
 .topnav__link {
+  position: relative;
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius);
   font-size: 14px;
@@ -104,8 +157,30 @@
   background: var(--color-surface-2);
 }
 
+.topnav__link::after {
+  content: '';
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.topnav__link:hover::after {
+  transform: scaleX(0.35);
+}
+
 .topnav__link.is-active {
   color: var(--color-text);
+}
+
+.topnav__link.is-active::after {
+  transform: scaleX(1);
 }
 
 .topnav__progress {
@@ -203,6 +278,10 @@
 @media (max-width: 860px) {
   .langctl,
   .fontctl {
+    display: none;
+  }
+
+  .accentbar .text-label {
     display: none;
   }
 }

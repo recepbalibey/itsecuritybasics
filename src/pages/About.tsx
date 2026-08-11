@@ -14,10 +14,6 @@ export function About() {
           <p>{t('pages.about.p2')}</p>
           <p>{t('pages.about.p3')}</p>
         </div>
-        <div className="panel panel--inset stack-3" style={{ padding: 'var(--space-4)' }}>
-          <span className="text-label muted">{t('pages.about.designLabel')}</span>
-          <p className="muted">{t('pages.about.designBody')}</p>
-        </div>
       </div>
     </div>
   )

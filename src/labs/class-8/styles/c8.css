@@ -1,0 +1,118 @@
+/* Class 8 , Jobs in IT Security */
+
+.c8-radar { display: grid; gap: var(--space-4); }
+.c8-radar__map { display: grid; gap: var(--space-2); text-align: center; }
+.c8-radar__zone { padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); transition: all .25s var(--ease-out); cursor: pointer; }
+.c8-radar__zone:hover { border-color: var(--color-border-strong); box-shadow: 0 2px 14px -6px var(--color-accent-glow); }
+.c8-radar__zone.is-selected { border-color: var(--color-accent-border); background: var(--color-accent-soft); }
+.c8-radar__zone h4 { font-size: 13px; margin-bottom: var(--space-1); }
+.c8-radar__roles { display: flex; flex-wrap: wrap; gap: var(--space-1); justify-content: center; }
+.c8-radar__role { font-size: 11px; padding: 3px 8px; border: 1px solid var(--color-border); border-radius: 999px; color: var(--color-text-muted); transition: all .2s var(--ease-out); }
+.c8-radar__role.is-highlight { border-color: var(--color-accent-border); background: var(--color-accent-soft); color: var(--color-accent-bright); }
+
+.c8-profile { display: grid; gap: var(--space-3); }
+.c8-profile__meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--space-2); }
+.c8-profile__chip { padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); }
+.c8-profile__chip h5 { font-size: 11px; color: var(--color-text-faint); text-transform: uppercase; letter-spacing: .04em; margin-bottom: var(--space-1); }
+
+.c8-workday { display: grid; gap: 0; border-left: 1px solid var(--color-border); padding-left: var(--space-3); }
+.c8-workday__row { display: grid; grid-template-columns: 48px 1fr; gap: var(--space-2); padding: var(--space-2) 0; position: relative; }
+.c8-workday__row::before { content: ''; position: absolute; left: -19px; top: 14px; width: 7px; height: 7px; border-radius: 50%; background: var(--color-border); border: 1px solid var(--color-surface); }
+.c8-workday__row:nth-child(odd)::before { background: var(--color-accent-border); }
+.c8-workday__time { font-family: var(--font-mono); font-size: 12px; color: var(--color-text-faint); }
+.c8-workday__event { font-size: 13px; color: var(--color-text-muted); }
+
+.c8-skill-matrix { overflow: auto; }
+.c8-skill-matrix__table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.c8-skill-matrix__table th, .c8-skill-matrix__table td { padding: var(--space-1) var(--space-2); border: 1px solid var(--color-border); text-align: center; }
+.c8-skill-matrix__table th { font-size: 10px; text-transform: uppercase; letter-spacing: .04em; color: var(--color-text-faint); background: var(--color-surface); }
+.c8-skill-matrix__table td { font-size: 12px; transition: all .2s var(--ease-out); cursor: pointer; }
+.c8-skill-matrix__table td:hover { background: var(--color-accent-soft); }
+.c8-skill__lvl.strong { color: var(--color-accent-bright); background: var(--color-accent-soft); }
+.c8-skill__lvl.working { color: var(--color-accent); }
+.c8-skill__lvl.foundation { color: var(--color-text-faint); }
+
+.c8-path { display: grid; gap: var(--space-2); }
+.c8-path__arrow { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius); transition: all .2s var(--ease-out); }
+.c8-path__arrow:hover { border-color: var(--color-border-strong); box-shadow: 0 2px 10px -4px var(--color-accent-glow); }
+.c8-path__from { font-weight: 600; font-size: 14px; }
+.c8-path__to { color: var(--color-accent-bright); font-size: 14px; }
+.c8-path__skills { font-size: 12px; color: var(--color-text-muted); margin-top: var(--space-1); }
+
+.c8-result__card { padding: var(--space-5); border: 1px solid var(--color-accent-border); border-radius: var(--radius); background: var(--color-accent-soft); text-align: center; }
+.c8-result__role { font-size: 24px; font-weight: 600; color: var(--color-accent-bright); }
+.c8-result__why { margin-top: var(--space-2); font-size: 14px; color: var(--color-text-muted); }
+.c8-result__skills { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; margin-top: var(--space-3); }
+.c8-result__skill { font-size: 12px; padding: 4px 12px; border: 1px solid var(--color-border); border-radius: 999px; }
+
+@media (max-width: 640px) { .c8-skill-matrix { font-size: 10px; } .c8-skill-matrix__table th { font-size: 9px; } }
+
+/* ---- Role selection cards ---- */
+
+.c8-role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-3);
+}
+
+.c8-role-card {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color .22s var(--ease-out),
+    box-shadow .22s var(--ease-out),
+    transform .2s var(--ease-out),
+    background .22s var(--ease-out);
+}
+
+.c8-role-card:hover {
+  border-color: var(--color-accent-border);
+  box-shadow: 0 6px 22px -10px var(--color-accent-glow);
+  transform: translateY(-2px);
+  background: var(--color-surface-2);
+}
+
+.c8-role-card.is-explored {
+  border-color: var(--color-accent-border);
+  background: var(--color-accent-soft);
+}
+
+.c8-role-card__icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  background: var(--color-base-deep);
+  color: var(--color-accent-bright);
+  transition: box-shadow .22s var(--ease-out), border-color .22s var(--ease-out);
+}
+
+.c8-role-card:hover .c8-role-card__icon {
+  border-color: var(--color-accent-border);
+  box-shadow: 0 0 14px -4px var(--color-accent-glow);
+}
+
+.c8-role-card__body {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.c8-role-card__desc {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .c8-role-grid { grid-template-columns: 1fr; }
+  .c8-role-card { grid-template-columns: 40px 1fr; gap: var(--space-2); padding: var(--space-2) var(--space-3); }
+  .c8-role-card__icon { width: 40px; height: 40px; }
+}

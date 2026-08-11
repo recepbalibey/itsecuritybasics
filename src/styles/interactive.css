@@ -1,0 +1,339 @@
+/* Interactive enhancements , holographic depth, hover glows, subtle animations */
+
+/* ---- Depth: ambient background scan ---- */
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(800px 400px at 30% 20%, var(--bg-glow) 0%, transparent 70%),
+    radial-gradient(600px 300px at 70% 80%, var(--bg-glow) 0%, transparent 60%);
+  opacity: .6;
+}
+
+/* ---- Glass accent: interactive cards get depth on hover ---- */
+
+.c2-panel {
+  transition: border-color .25s var(--ease-out),
+    box-shadow .25s var(--ease-out),
+    transform .22s var(--ease-out);
+}
+
+.c2-panel:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: 0 4px 18px -8px var(--color-accent-glow);
+  transform: translateY(-1px);
+}
+
+.c2-pane { transition: none; }
+
+/* ---- Callout accent glow ---- */
+
+.callout {
+  transition: border-color .25s var(--ease-out), box-shadow .25s var(--ease-out);
+}
+
+.callout:hover {
+  box-shadow: 0 0 14px -6px var(--color-accent-glow);
+}
+
+/* ---- Enhanced tags with hover pulse ---- */
+
+.tag {
+  transition: border-color .2s var(--ease-out),
+    background .2s var(--ease-out),
+    color .2s var(--ease-out),
+    box-shadow .2s var(--ease-out),
+    transform .18s var(--ease-out);
+}
+
+.tag--accent:hover,
+.tag--high:hover,
+.tag--protected:hover,
+.tag--active:hover {
+  box-shadow: 0 0 8px -2px var(--color-accent-glow);
+  transform: translateY(-1px);
+}
+
+.tag--medium:hover { border-color: var(--color-accent-border); }
+.tag--neutral:hover { border-color: var(--color-border-strong); }
+
+/* ---- Status indicators ---- */
+
+.status {
+  transition: color .25s var(--ease-out), transform .22s var(--ease-out);
+}
+
+.status--accent svg {
+  filter: drop-shadow(0 0 6px var(--color-accent-glow));
+}
+
+/* ---- Input/select glow on hover ---- */
+
+.input {
+  transition: border-color .2s var(--ease-out),
+    box-shadow .2s var(--ease-out),
+    background .2s var(--ease-out);
+}
+
+.input:hover {
+  box-shadow: 0 0 10px -4px var(--color-accent-glow);
+}
+
+select.input {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23EDF3F8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 32px;
+}
+
+/* ---- Button secondary hover glow ---- */
+
+.btn--secondary {
+  transition: border-color .2s var(--ease-out),
+    background .2s var(--ease-out),
+    box-shadow .2s var(--ease-out),
+    transform .18s var(--ease-out);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  box-shadow: 0 2px 12px -4px var(--color-accent-glow);
+}
+
+/* ---- Chrome rail: enhanced hover with accent glow ---- */
+
+.c2-rail__item {
+  transition: border-color .22s var(--ease-out),
+    background .22s var(--ease-out),
+    color .22s var(--ease-out),
+    box-shadow .22s var(--ease-out),
+    transform .18s var(--ease-out);
+}
+
+.c2-rail__item:hover:not(:disabled) {
+  box-shadow: 0 2px 10px -4px var(--color-accent-glow);
+  transform: translateY(-1px);
+}
+
+.c2-rail__item.is-current {
+  box-shadow: 0 0 14px -4px var(--color-accent-glow);
+}
+
+.c2-rail__item.is-done {
+  box-shadow: 0 0 8px -4px var(--color-accent-glow);
+}
+
+/* ---- Class list rows: hover lift ---- */
+
+.classrow {
+  transition: border-color .24s var(--ease-out),
+    box-shadow .24s var(--ease-out),
+    transform .2s var(--ease-out);
+}
+
+.classrow:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: 0 3px 16px -8px var(--color-accent-glow);
+  transform: translateX(2px);
+}
+
+/* ---- Landing hero: ambient pulse ---- */
+
+.landing__lead {
+  transition: color .3s var(--ease-out);
+}
+
+/* ---- Expandable panels: subtle hover marker ---- */
+
+.c2-expand__toggle:hover .text-label {
+  color: var(--color-accent-bright);
+  transition: color .2s var(--ease-out);
+}
+
+/* ---- Progress bars: accent fill glow ---- */
+
+.progress__bar.is-current {
+  box-shadow: 0 0 6px var(--color-accent-glow);
+}
+
+.progress__bar.is-on {
+  box-shadow: 0 0 4px var(--color-accent-glow);
+}
+
+/* ---- C5 timeline: suspicious events pulse ---- */
+
+.c5-timeline__row.is-suspicious {
+  transition: color .3s var(--ease-out), opacity .3s var(--ease-out);
+}
+
+.c5-timeline__row.is-suspicious::before {
+  animation: timeline-pulse 2.2s var(--ease-out) infinite;
+}
+
+@keyframes timeline-pulse {
+  0%, 100% { box-shadow: 0 0 4px var(--color-accent-glow); }
+  50% { box-shadow: 0 0 12px var(--color-accent-glow); }
+}
+
+/* ---- C5 evidence: found items glow ---- */
+
+.c5-evidence__item.is-found {
+  animation: evidence-found .5s var(--ease-out) both;
+}
+
+@keyframes evidence-found {
+  from { box-shadow: 0 0 0 0 var(--color-accent-glow); }
+  to { box-shadow: 0 0 16px -4px var(--color-accent-glow); }
+}
+
+/* ---- C5 chain: correct stage animation ---- */
+
+.c5-chain__stage.is-correct .c5-chain__num {
+  animation: chain-pop .4s var(--ease-out) both;
+}
+
+@keyframes chain-pop {
+  0% { transform: scale(.8); }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* ---- C5 case cards: hover depth ---- */
+
+.c5-case {
+  transition: border-color .25s var(--ease-out),
+    box-shadow .25s var(--ease-out),
+    transform .22s var(--ease-out),
+    background .25s var(--ease-out);
+}
+
+/* ---- C5 email body: found indicator pulse ---- */
+
+.c5-email__body mark {
+  transition: background .2s var(--ease-out), box-shadow .2s var(--ease-out);
+}
+
+.c5-email__body mark:hover {
+  box-shadow: 0 0 6px -2px var(--color-accent-glow);
+}
+
+/* ---- Icon buttons: subtle hover lift ---- */
+
+.iconbtn {
+  transition: color .2s var(--ease-out),
+    background .2s var(--ease-out),
+    transform .18s var(--ease-out);
+}
+
+.iconbtn:hover {
+  transform: translateY(-1px);
+}
+
+/* ---- Back link: subtle hover ---- */
+
+.lab__back {
+  transition: color .22s var(--ease-out), transform .18s var(--ease-out);
+}
+
+.lab__back:hover {
+  transform: translateX(-2px);
+}
+
+/* ---- Event log: subtle row highlight ---- */
+
+.event-log__line {
+  transition: background .2s var(--ease-out);
+}
+
+.event-log__line:hover {
+  background: var(--color-surface-2);
+}
+
+/* ---- Table rows: subtle hover ---- */
+
+.c3-crl__table tbody tr {
+  transition: background .22s var(--ease-out);
+}
+
+.c3-crl__table tbody tr:hover {
+  background: var(--color-surface-2);
+}
+
+/* ---- Panel elevation: 3D depth subtly ---- */
+
+.panel--elevated {
+  transition: box-shadow .3s var(--ease-out);
+}
+
+.panel--elevated:hover {
+  box-shadow: 0 8px 30px -14px rgba(0, 0, 0, .5);
+}
+
+/* ---- State block: hover highlight ---- */
+
+.state-block {
+  transition: border-color .25s var(--ease-out), box-shadow .25s var(--ease-out);
+}
+
+.state-block:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: 0 0 20px -8px var(--color-accent-glow);
+}
+
+/* ---- Completion badge: subtle hover ---- */
+
+.completion {
+  transition: box-shadow .3s var(--ease-out);
+}
+
+.completion:hover {
+  box-shadow: 0 0 24px -8px var(--color-accent-glow);
+}
+
+/* ---- Responsive: reduce effects on small screens ---- */
+
+@media (max-width: 640px) {
+  body::before { opacity: .3; }
+}
+/* ---- Q&A answer buttons: clear click affordance with glow + pulse ---- */
+
+.c2-options__btn,
+.c2-quiz button,
+.c2-options button,
+.c3-pool__item {
+  position: relative;
+  transition: border-color .22s var(--ease-out),
+    background .22s var(--ease-out),
+    color .22s var(--ease-out),
+    box-shadow .22s var(--ease-out),
+    transform .18s var(--ease-out);
+}
+
+.c2-options__btn:hover:not(:disabled),
+.c2-quiz button:hover:not(:disabled),
+.c3-pool__item:hover:not(:disabled) {
+  border-color: var(--color-accent-border);
+  box-shadow: 0 3px 14px -6px var(--color-accent-glow);
+  transform: translateX(2px);
+}
+
+.c2-options__btn[aria-pressed='true'],
+.c2-options__btn.is-correct,
+.c2-options__btn.is-wrong {
+  border-color: var(--color-accent-border);
+}
+
+.c2-options__btn.is-correct {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-bright);
+  box-shadow: 0 0 10px -2px var(--color-accent-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c2-options__btn, .c2-quiz button, .c3-pool__item { transition: none; }
+}

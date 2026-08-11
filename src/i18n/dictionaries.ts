@@ -1,3 +1,18 @@
+import { c2En } from './c2-en'
+import { c2De } from './c2-de'
+import { c3En } from './c3-en'
+import { c3De } from './c3-de'
+import { c4En } from './c4-en'
+import { c4De } from './c4-de'
+import { c5En } from './c5-en'
+import { c5De } from './c5-de'
+import { c6En } from './c6-en'
+import { c6De } from './c6-de'
+import { c7En } from './c7-en'
+import { c7De } from './c7-de'
+import { c8En } from './c8-en'
+import { c8De } from './c8-de'
+
 export type DictValue = string | Dict
 export interface Dict {
   [k: string]: DictValue
@@ -21,6 +36,9 @@ export const en: Dict = {
     fontSmaller: 'Smaller text',
     fontBigger: 'Bigger text',
     fontStep: 'Text size: {label}',
+    accentLabel: 'Accent',
+    accentTitle: 'Change the app color',
+    accentAria: 'Accent color: {name}',
   },
 
   lang: { de: 'German', en: 'English' },
@@ -59,6 +77,16 @@ export const en: Dict = {
       overviewP2: 'You’ll meet the threat model, the CIA triad, the Cyber Kill Chain, and the NIST Cybersecurity Framework by using them, not by reading about them.',
       startLab: 'Start Lab',
       backToClasses: 'Back to classes',
+      entry: {
+        c4: {
+          eyebrow: 'Class {id} · Password Security, MFA & Access Control',
+          lead: 'One stolen password. An entire company at risk.',
+          p1: 'Every account at NovaTech is protected by a password , and some are protected by much more. In this class you will break passwords, lose a whole database to a single leak, rebuild storage, add second factors and decide who may do what.',
+          p2: 'The class ends with NORTHSTAR LABS: configure identity and access for a company, then face the attacker who already holds a stolen employee password. The blast radius you accept is the risk you accept.',
+          meta: '45–60 min · 8 labs',
+          simulated: 'Simulation , no real accounts or credentials are ever used.',
+        },
+      },
     },
     about: {
       eyebrow: 'About',
@@ -85,6 +113,7 @@ export const en: Dict = {
     resetSelection: 'Reset selection',
     correctCount: '{correct} / {total} correct',
   },
+
 
   labChrome: {
     backToClass: 'Class {id}',
@@ -467,6 +496,14 @@ export const en: Dict = {
       },
     },
   },
+
+  c2: c2En,
+  c3: c3En,
+  c4: c4En,
+  c5: c5En,
+  c6: c6En,
+  c7: c7En,
+  c8: c8En,
 }
 
 const german: Dict = {
@@ -487,6 +524,9 @@ const german: Dict = {
     fontSmaller: 'Kleinere Schrift',
     fontBigger: 'Größere Schrift',
     fontStep: 'Schriftgröße: {label}',
+    accentLabel: 'Akzent',
+    accentTitle: 'App-Farbe ändern',
+    accentAria: 'Akzentfarbe: {name}',
   },
 
   lang: { de: 'Deutsch', en: 'Englisch' },
@@ -525,6 +565,16 @@ const german: Dict = {
       overviewP2: 'Du lernst das Bedrohungsmodell, die CIA-Triade, die Cyber-Kill-Chain und das NIST-Cybersecurity-Framework kennen, indem du sie anwendest, nicht indem du über sie liest.',
       startLab: 'Lab starten',
       backToClasses: 'Zurück zu den Kursen',
+      entry: {
+        c4: {
+          eyebrow: 'Kurs {id} · Passwortsicherheit, MFA & Zugriffskontrolle',
+          lead: 'Ein einziges gestohlenes Passwort. Ein ganzes Unternehmen in Gefahr.',
+          p1: 'Jedes Konto bei NovaTech ist durch ein Passwort geschützt , und manche durch viel mehr. In dieser Klasse brichst du Passwörter, verlierst eine ganze Datenbank an ein Leak, baust die Speicherung neu auf, ergänzt zweite Faktoren und entscheidest, wer was darf.',
+          p2: 'Die Klasse endet mit NORTHSTAR LABS: Konfiguriere Identität und Zugriff für ein Unternehmen und stelle dich dem Angreifer, der bereits ein gestohlenes Mitarbeiter-Passwort besitzt. Der Schadensradius, den du akzeptierst, ist das Risiko, das du akzeptierst.',
+          meta: '45–60 Min. · 8 Labs',
+          simulated: 'Simulation , es werden nie echte Konten oder Zugangsdaten verwendet.',
+        },
+      },
     },
     about: {
       eyebrow: 'Über',
@@ -551,6 +601,7 @@ const german: Dict = {
     resetSelection: 'Auswahl zurücksetzen',
     correctCount: '{correct} / {total} richtig',
   },
+
 
   labChrome: {
     backToClass: 'Kurs {id}',
@@ -933,6 +984,14 @@ const german: Dict = {
       },
     },
   },
+
+  c2: c2De,
+  c3: c3De,
+  c4: c4De,
+  c5: c5De,
+  c6: c6De,
+  c7: c7De,
+  c8: c8De,
 }
 
 export const dictionaries: Record<string, Dict> = { en, de: german }

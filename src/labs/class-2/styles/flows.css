@@ -1,0 +1,223 @@
+/* Class 2 , animated flows, step sequences, architecture diagrams */
+
+.c2-flow {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.c2-flow--actors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.c2-flow__nodes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.c2-flow__node {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  justify-items: center;
+  text-align: center;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  transition: border-color var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out);
+}
+
+.c2-flow__node.is-active {
+  border-color: var(--color-accent-border);
+  background: var(--color-accent-soft);
+}
+
+.c2-flow__node.is-warn {
+  border-color: var(--color-border-strong);
+}
+
+.c2-flow__avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.c2-flow__node.is-active .c2-flow__avatar {
+  border-color: var(--color-accent-border);
+  color: var(--color-accent-bright);
+  background: var(--color-surface);
+}
+
+.c2-flow__node.is-warn .c2-flow__avatar {
+  color: var(--color-accent-bright);
+  border-color: var(--color-accent-border);
+}
+
+.c2-flow__name {
+  font-size: 14px;
+  font-weight: var(--weight-semibold);
+}
+
+.c2-flow__role {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-faint);
+}
+
+.c2-flow__sub {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.c2-flow__label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-text);
+}
+
+.c2-flow__links {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.c2-flow__link {
+  display: block;
+  height: 2px;
+  background: var(--color-border-strong);
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.c2-flow__link.is-hot {
+  background: var(--color-accent);
+}
+
+.c2-flow__unit {
+  display: grid;
+  gap: var(--space-2);
+  align-items: center;
+  grid-template-columns: auto 1fr;
+}
+
+.c2-flow__connector {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.c2-flow__connector--accent {
+  color: var(--color-accent);
+}
+
+.c2-flow__connector--none {
+  color: var(--color-text-faint);
+}
+
+.c2-flow__connector .c2-flow__line {
+  width: 32px;
+  height: 2px;
+  background: var(--color-border-strong);
+}
+
+.c2-flow__connector--accent .c2-flow__line {
+  background: var(--color-accent);
+}
+
+.c2-flow__connector .c2-flow__head {
+  border-style: solid;
+  border-width: 4px 0 4px 6px;
+  border-color: transparent transparent transparent var(--color-border-strong);
+}
+
+.c2-flow__connector--accent .c2-flow__head {
+  border-left-color: var(--color-accent);
+}
+
+.c2-flow__connector--none .c2-flow__head {
+  border-left-color: var(--color-text-faint);
+}
+
+.c2-steps {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.c2-steps__item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: var(--space-3);
+}
+
+.c2-steps__mark {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.c2-steps__item.is-done .c2-steps__mark {
+  border-color: var(--color-accent-border);
+  color: var(--color-accent-bright);
+  background: var(--color-accent-soft);
+}
+
+.c2-steps__item.is-current .c2-steps__mark {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.c2-steps__body {
+  display: grid;
+  gap: 2px;
+}
+
+.c2-steps__label {
+  font-size: 14px;
+}
+
+.c2-steps__result {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-faint);
+}
+
+.c2-arch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.c2-arch__node {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.c2-arch__line {
+  width: 28px;
+  height: 1px;
+  background: var(--color-accent-border);
+}

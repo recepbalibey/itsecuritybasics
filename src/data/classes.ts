@@ -22,7 +22,7 @@ export const CLASSES: ClassMeta[] = [
     shortTitle: 'Cryptography',
     topic: 'Encryption, keys, hashes',
     hint: 'Protect sensitive data in motion and at rest.',
-    status: 'coming-soon',
+    status: 'available',
   },
   {
     id: 3,
@@ -30,7 +30,7 @@ export const CLASSES: ClassMeta[] = [
     shortTitle: 'PKI & Hashes',
     topic: 'Trust, certificates, integrity',
     hint: 'How the web establishes trust.',
-    status: 'coming-soon',
+    status: 'available',
   },
   {
     id: 4,
@@ -38,7 +38,7 @@ export const CLASSES: ClassMeta[] = [
     shortTitle: 'Passwords & Access',
     topic: 'Identity, accounts, authorization',
     hint: 'Secure identity and access at NovaTech.',
-    status: 'coming-soon',
+    status: 'available',
   },
   {
     id: 5,
@@ -46,7 +46,7 @@ export const CLASSES: ClassMeta[] = [
     shortTitle: 'Malware & Social Eng.',
     topic: 'Human and code threats',
     hint: 'NovaTech employees are targeted.',
-    status: 'coming-soon',
+    status: 'available',
   },
   {
     id: 6,
@@ -54,7 +54,7 @@ export const CLASSES: ClassMeta[] = [
     shortTitle: 'Firewalls',
     topic: 'Network defense',
     hint: 'Build NovaTech\u2019s network defenses.',
-    status: 'coming-soon',
+    status: 'available',
   },
   {
     id: 7,
@@ -62,7 +62,7 @@ export const CLASSES: ClassMeta[] = [
     shortTitle: 'Secure Communications',
     topic: 'VPN · IPsec · TLS · SSH · OpenPGP · S/MIME',
     hint: 'NovaTech needs secure communication.',
-    status: 'coming-soon',
+    status: 'available',
   },
   {
     id: 8,
@@ -70,7 +70,7 @@ export const CLASSES: ClassMeta[] = [
     shortTitle: 'Security Careers',
     topic: 'Roles and paths',
     hint: 'NovaTech needs security professionals.',
-    status: 'coming-soon',
+    status: 'available',
   },
 ]
 

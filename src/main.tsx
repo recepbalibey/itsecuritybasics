@@ -12,6 +12,17 @@ import './styles/widgets.css'
 import './styles/shell.css'
 import './styles/pages.css'
 import './labs/class-1/styles.css'
+import './labs/class-2/styles.css'
+import './labs/class-3/styles.css'
+import './labs/class-4/styles.css'
+import './labs/class-5/styles.css'
+import './labs/class-6/styles.css'
+import './labs/class-7/styles.css'
+import './labs/class-8/styles.css'
+import './styles/interactive.css'
+import './styles/hologram.css'
+import './styles/ambient.css'
+import './styles/depth.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

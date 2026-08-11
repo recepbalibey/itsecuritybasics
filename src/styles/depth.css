@@ -1,0 +1,137 @@
+/* Depth & motion , particle field, gradient reveals, ripple, grain. */
+
+.particle-field {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+}
+.particle-field::before, .particle-field::after {
+  content: ''; position: absolute; width: 3px; height: 3px; border-radius: 50%;
+  background: var(--color-accent); opacity: .12; animation: float-up 14s linear infinite;
+}
+.particle-field::before { left: 15%; animation-delay: -3s; animation-duration: 16s; }
+.particle-field::after { left: 75%; animation-delay: -8s; animation-duration: 18s; }
+
+@keyframes float-up {
+  0% { transform: translateY(120vh) translateX(0); opacity: 0; }
+  10% { opacity: .15; }
+  80% { opacity: .08; }
+  100% { transform: translateY(-10vh) translateX(60px); opacity: 0; }
+}
+
+/* ---- Gradient border reveal on panel hover ---- */
+
+.c2-panel {
+  position: relative;
+  transition: border-color .3s var(--ease-out), box-shadow .3s var(--ease-out);
+}
+
+.c2-panel::after {
+  content: ''; position: absolute; inset: -1px; border-radius: var(--radius); padding: 1px;
+  background: linear-gradient(135deg, var(--color-accent-glow) 0%, transparent 40%, transparent 60%, var(--color-accent-glow) 100%);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude; -webkit-mask-composite: xor;
+  opacity: 0; pointer-events: none; transition: opacity .4s var(--ease-out);
+}
+
+.c2-panel:hover::after { opacity: .5; }
+
+/* ---- Ripple on click ---- */
+
+.btn:active::after {
+  content: ''; position: absolute; inset: -4px; border-radius: inherit;
+  background: var(--color-accent-glow);
+  animation: ripple-out .5s var(--ease-out) both; pointer-events: none;
+}
+
+@keyframes ripple-out {
+  0% { opacity: .4; transform: scale(.92); }
+  100% { opacity: 0; transform: scale(1.04); }
+}
+
+/* ---- Blur-reveal on lab sections ---- */
+
+@keyframes blur-reveal {
+  from { opacity: 0; transform: translateY(16px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.lab__body .container > section {
+  animation: blur-reveal .45s var(--ease-out) both;
+}
+
+/* ---- Glass ring glow on focused inputs ---- */
+
+.input:focus {
+  box-shadow: 0 0 0 1px var(--color-accent-border), 0 0 20px -6px var(--color-accent-glow);
+  transition: box-shadow .25s var(--ease-out);
+}
+
+/* ---- Accent tags: soft pulse ---- */
+
+.tag--accent, .tag--high {
+  animation: tag-pulse 3s var(--ease-out) infinite;
+}
+
+@keyframes tag-pulse {
+  0%, 100% { box-shadow: 0 0 2px var(--color-accent-glow); }
+  50% { box-shadow: 0 0 8px var(--color-accent-glow); }
+}
+
+/* ---- Primary button: backlight glow on hover ---- */
+
+.btn--primary { position: relative; }
+
+.btn--primary::before {
+  content: ''; position: absolute; inset: -6px;
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--color-accent-glow);
+  opacity: 0; filter: blur(10px);
+  transition: opacity .3s var(--ease-out); z-index: -1; pointer-events: none;
+}
+
+.btn--primary:hover:not(:disabled)::before { opacity: .5; }
+
+/* ---- Path connectors: glow on hover ---- */
+
+.c4-path__arrow, .c5-split__arrow {
+  transition: color .3s var(--ease-out), text-shadow .3s var(--ease-out);
+}
+
+.c4-path__arrow:hover, .c5-split__arrow:hover {
+  color: var(--color-accent-bright);
+  text-shadow: 0 0 10px var(--color-accent-glow);
+}
+
+/* ---- Back link: trailing glow ---- */
+
+.lab__back:hover { text-shadow: 0 0 8px var(--color-accent-glow); }
+
+/* ---- Callout: accent bar draws in on hover ---- */
+
+.callout { position: relative; overflow: visible; }
+
+.callout::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+  background: var(--color-accent); border-radius: 2px 0 0 2px;
+  transform: scaleY(0); transition: transform .3s var(--ease-out);
+  z-index: 2; pointer-events: none;
+}
+
+.callout:hover::before { transform: scaleY(1); }
+
+/* ---- Select/input: accent sheen on hover ---- */
+
+select.input option:hover,
+select.input option:checked {
+  background: var(--color-accent-soft);
+}
+
+@media (max-width: 640px) {
+  .particle-field::before, .particle-field::after { animation: none; }
+  .btn--primary::before { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .particle-field::before, .particle-field::after,
+  .tag--accent, .tag--high, .lab__body .container > section,
+  .btn:active::after { animation: none; }
+}

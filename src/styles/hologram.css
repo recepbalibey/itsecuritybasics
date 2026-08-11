@@ -1,0 +1,250 @@
+/* Holographic depth layer , ambient motion, shimmer, staggered reveals.
+   All effects use design tokens so they adapt to theme + accent presets,
+   and are disabled under prefers-reduced-motion (see global.css). */
+
+/* ---- Drifting ambient dot grid behind everything ---- */
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: -60px;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, var(--dot-grid) 1px, transparent 1px);
+  background-size: 26px 26px;
+  animation: grid-drift 60s linear infinite;
+  opacity: .5;
+}
+
+@keyframes grid-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(26px, 26px, 0); }
+}
+
+/* Keep app content above the ambient layers */
+#root { position: relative; z-index: 1; }
+
+/* ---- Holographic shimmer sweep on glass surfaces ---- */
+
+.panel--glass {
+  position: relative;
+  overflow: hidden;
+}
+
+.panel--glass::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 55%;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    var(--color-accent-glow) 50%,
+    transparent 100%
+  );
+  opacity: .35;
+  transform: skewX(-18deg);
+  animation: holo-sheen 6.5s var(--ease-out) infinite;
+}
+
+@keyframes holo-sheen {
+  0% { left: -80%; }
+  55%, 100% { left: 140%; }
+}
+
+/* ---- Staggered entrance for list rows ---- */
+
+.c2-list__item,
+.c5-timeline__row,
+.c5-evidence__item,
+.c2-chain__item {
+  animation: rise-in .4s var(--ease-out) both;
+}
+
+.c2-list__item:nth-child(1), .c5-timeline__row:nth-child(1), .c5-evidence__item:nth-child(1) { animation-delay: .02s; }
+.c2-list__item:nth-child(2), .c5-timeline__row:nth-child(2), .c5-evidence__item:nth-child(2) { animation-delay: .06s; }
+.c2-list__item:nth-child(3), .c5-timeline__row:nth-child(3), .c5-evidence__item:nth-child(3) { animation-delay: .1s; }
+.c2-list__item:nth-child(4), .c5-timeline__row:nth-child(4), .c5-evidence__item:nth-child(4) { animation-delay: .14s; }
+.c2-list__item:nth-child(5), .c5-timeline__row:nth-child(5), .c5-evidence__item:nth-child(5) { animation-delay: .18s; }
+.c2-list__item:nth-child(6), .c5-timeline__row:nth-child(6), .c5-evidence__item:nth-child(6) { animation-delay: .22s; }
+.c2-list__item:nth-child(7), .c5-timeline__row:nth-child(7), .c5-evidence__item:nth-child(7) { animation-delay: .26s; }
+.c2-list__item:nth-child(8), .c5-timeline__row:nth-child(8), .c5-evidence__item:nth-child(8) { animation-delay: .3s; }
+.c2-list__item:nth-child(9), .c5-timeline__row:nth-child(9), .c5-evidence__item:nth-child(9) { animation-delay: .34s; }
+.c2-list__item:nth-child(n+10), .c5-timeline__row:nth-child(n+10), .c5-evidence__item:nth-child(n+10) { animation-delay: .38s; }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Breathing glow on live / suspicious indicators ---- */
+
+.c5-timeline__row.is-suspicious::before,
+.status--accent svg,
+.event-log__line--live .event-log__level::before {
+  animation: breathe 2.4s var(--ease-out) infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: .7; filter: drop-shadow(0 0 2px var(--color-accent-glow)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 8px var(--color-accent-glow)); }
+}
+
+/* ---- Subtle 3D tilt on interactive cards ---- */
+
+.c4-card,
+.c5-case,
+.c4-meta__item {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.c4-card:hover,
+.c5-case:hover {
+  transform: translateY(-2px) rotateX(1.5deg);
+}
+
+/* ---- Terminal scanlines over event logs ---- */
+
+.event-log {
+  position: relative;
+}
+
+.event-log::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 3px,
+    rgba(237, 243, 249, 0.015) 3px,
+    rgba(237, 243, 249, 0.015) 4px
+  );
+  border-radius: inherit;
+}
+
+/* ---- Progress bar shimmer ---- */
+
+.progress__bar.is-current,
+.progress-bar__fill {
+  position: relative;
+  overflow: hidden;
+}
+
+.progress__bar.is-current::after,
+.progress-bar__fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: bar-shimmer 2s linear infinite;
+}
+
+@keyframes bar-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* ---- Accent underline that draws in under step titles ---- */
+
+.step-head .text-section {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 6px;
+}
+
+.step-head .text-section::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-accent), transparent);
+  transform-origin: left;
+  animation: underline-draw .6s var(--ease-out) both;
+}
+
+@keyframes underline-draw {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+/* ---- Focus mode: deeper vignette for immersion ---- */
+
+.lab--focus .lab__body {
+  position: relative;
+}
+
+.lab--focus .lab__body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, var(--color-base-deep) 100%);
+}
+
+/* ---- Completion badge: radiant pulse ---- */
+
+.completion__badge {
+  box-shadow: 0 0 0 0 var(--color-accent-glow);
+  animation: success-pop .4s var(--ease-out), badge-radiate 2.6s var(--ease-out) .4s infinite;
+}
+
+@keyframes badge-radiate {
+  0% { box-shadow: 0 0 0 0 var(--color-accent-glow); }
+  70% { box-shadow: 0 0 0 14px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* ---- Primary button: magnetic scale on hover ---- */
+
+.btn--primary {
+  transition: background var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.btn--primary:hover:not(:disabled) {
+  transform: translateY(-1px) scale(1.015);
+  box-shadow: 0 10px 26px -10px var(--color-accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* ---- Selected pool/config chips: glow ring ---- */
+
+.c4-pool__item.is-taken,
+.c4-config__opt.is-selected,
+.c5-control.is-active {
+  box-shadow: 0 0 0 1px var(--color-accent-border), 0 0 12px -3px var(--color-accent-glow);
+}
+
+/* ---- Rail current step: soft beacon ---- */
+
+.c2-rail__item.is-current {
+  animation: rail-beacon 2.2s var(--ease-out) infinite;
+}
+
+@keyframes rail-beacon {
+  0%, 100% { box-shadow: 0 0 6px -1px var(--color-accent-glow); }
+  50% { box-shadow: 0 0 16px -1px var(--color-accent-glow); }
+}
+
+/* ---- Soften the most decorative loops on small screens ---- */
+
+@media (max-width: 640px) {
+  body::after { animation: none; opacity: .3; }
+  .panel--glass::before { animation: none; opacity: 0; }
+}

@@ -1,0 +1,330 @@
+/* Ambient depth layer , scroll-aware glow, glass immersion, edge highlights.
+   All tokens from tokens.css. Disabled under prefers-reduced-motion. */
+
+/* ---- Scroll-aware accent wash ---- */
+
+body {
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(600px 400px at 20% 30%, var(--bg-glow) 0%, transparent 60%),
+    radial-gradient(400px 300px at 80% 70%, var(--bg-glow) 0%, transparent 50%);
+  opacity: .55;
+}
+
+/* ---- Lab body: subtle glass immersion ---- */
+
+.lab__body {
+  position: relative;
+}
+
+.lab__body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(800px 500px at 50% 35%, var(--color-accent-glow) 0%, transparent 70%);
+  opacity: .12;
+}
+
+.lab__body .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Cinema bars: focus mode immerses deeper ---- */
+
+.lab--focus .lab__chrome::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(180deg, var(--color-accent-soft) 0%, transparent 100%);
+  z-index: 10;
+  pointer-events: none;
+  opacity: .6;
+  animation: bar-reveal .5s var(--ease-out) both;
+}
+
+@keyframes bar-reveal {
+  from { transform: translateY(-6px); opacity: 0; }
+  to { transform: translateY(0); opacity: .6; }
+}
+
+/* ---- Glass immersion: c2-panel gains depth on hover ---- */
+
+.c2-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.c2-panel::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--color-accent-border) 50%, transparent 100%);
+  opacity: 0;
+  transition: opacity .35s var(--ease-out);
+  pointer-events: none;
+}
+
+.c2-panel:hover::before {
+  opacity: 1;
+}
+
+/* ---- Callout: accent edge highlight on hover ---- */
+
+.callout {
+  position: relative;
+}
+
+.callout:hover::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--color-accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  animation: edge-glow .35s var(--ease-out) both;
+  z-index: 2;
+  pointer-events: none;
+}
+
+@keyframes edge-glow {
+  from { opacity: 0; transform: scaleY(.6); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+/* ---- Code / mono blocks: subtle text accent glow ---- */
+
+.text-mono.accent-text,
+.c4-meta__val,
+.text-mono {
+  transition: text-shadow .25s var(--ease-out);
+}
+
+.text-mono.accent-text:hover,
+.c4-meta__val:hover {
+  text-shadow: 0 0 12px var(--color-accent-glow);
+}
+
+/* ---- Step body: soft reveal ---- */
+
+.step-body {
+  animation: body-reveal .45s var(--ease-out) both;
+}
+
+@keyframes body-reveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Hologram zone: enhanced scan with edge glow ---- */
+
+.hologram-zone {
+  position: relative;
+  isolation: isolate;
+}
+
+.hologram-zone::after {
+  box-shadow: inset 0 0 40px -10px var(--color-accent-glow);
+}
+
+/* ---- Stack reveal: every .stack child soft-enters ---- */
+
+.stack-2 > *,
+.stack-3 > *,
+.stack-4 > *,
+.stack-5 > * {
+  animation: item-in .35s var(--ease-out) both;
+}
+
+.stack-2 > *:nth-child(1) { animation-delay: .02s; }
+.stack-2 > *:nth-child(2) { animation-delay: .06s; }
+.stack-3 > *:nth-child(1) { animation-delay: .02s; }
+.stack-3 > *:nth-child(2) { animation-delay: .06s; }
+.stack-3 > *:nth-child(3) { animation-delay: .1s; }
+.stack-4 > *:nth-child(1) { animation-delay: .02s; }
+.stack-4 > *:nth-child(2) { animation-delay: .06s; }
+.stack-4 > *:nth-child(3) { animation-delay: .1s; }
+.stack-4 > *:nth-child(4) { animation-delay: .14s; }
+.stack-5 > *:nth-child(1) { animation-delay: .02s; }
+.stack-5 > *:nth-child(2) { animation-delay: .06s; }
+.stack-5 > *:nth-child(3) { animation-delay: .1s; }
+.stack-5 > *:nth-child(4) { animation-delay: .14s; }
+.stack-5 > *:nth-child(5) { animation-delay: .18s; }
+
+@keyframes item-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Table row: subtle highlight trail ---- */
+
+.c6-rule-table tbody tr,
+.c3-crl__table tbody tr,
+.c8-skill-matrix__table tbody tr {
+  transition: background .18s var(--ease-out), box-shadow .18s var(--ease-out);
+}
+
+.c6-rule-table tbody tr:hover,
+.c3-crl__table tbody tr:hover,
+.c8-skill-matrix__table tbody tr:hover {
+  background: var(--color-accent-soft);
+  box-shadow: inset 4px 0 0 var(--color-accent-border);
+}
+
+/* ---- Profile chip: hover depth ---- */
+
+.c4-meta__item {
+  transition: transform .22s var(--ease-out),
+    box-shadow .22s var(--ease-out),
+    border-color .22s var(--ease-out);
+}
+
+.c4-meta__item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px -10px var(--color-accent-glow);
+}
+
+/* ---- Expander: counter-clockwise spin with glow ---- */
+
+.c2-expand__toggle {
+  transition: background .2s var(--ease-out), box-shadow .2s var(--ease-out);
+}
+
+.c2-expand__toggle:hover {
+  box-shadow: inset 0 0 20px -10px var(--color-accent-glow);
+}
+
+.c2-expand__chevron {
+  transition: transform .3s var(--ease-out), color .2s var(--ease-out);
+}
+
+/* ---- Status: hover reveals subtle accent underline ---- */
+
+.status--accent {
+  transition: text-shadow .3s var(--ease-out);
+}
+
+.status--accent:hover {
+  text-shadow: 0 0 10px var(--color-accent-glow);
+}
+
+/* ---- Page head: soft fade-up ---- */
+
+.page-head {
+  animation: head-in .5s var(--ease-out) both;
+}
+
+@keyframes head-in {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Career radar zones: depth on hover ---- */
+
+.c8-radar__zone {
+  transition: transform .25s var(--ease-out),
+    box-shadow .25s var(--ease-out),
+    border-color .25s var(--ease-out);
+}
+
+.c8-radar__zone:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 8px 28px -12px var(--color-accent-glow);
+}
+
+/* ---- Workday timeline: hover reveals time node ---- */
+
+.c8-workday__row {
+  transition: background .2s var(--ease-out);
+}
+
+.c8-workday__row:hover {
+  background: var(--color-surface-2);
+}
+
+.c8-workday__row:hover::before {
+  background: var(--color-accent);
+  box-shadow: 0 0 8px var(--color-accent-glow);
+  transition: all .2s var(--ease-out);
+}
+
+/* ---- Certificate / evidence cards: edge shimmer ---- */
+
+.c3-panel,
+.c4-meta__item,
+.c6-alert,
+.c8-profile__chip {
+  transition: box-shadow .25s var(--ease-out),
+    border-color .25s var(--ease-out),
+    transform .22s var(--ease-out);
+}
+
+.c3-panel:hover,
+.c6-alert:hover,
+.c8-profile__chip:hover {
+  box-shadow: 0 4px 18px -8px var(--color-accent-glow);
+  transform: translateY(-1px);
+}
+
+/* ---- Landing class rows: deeper hover ---- */
+
+.classrow {
+  transition: transform .22s var(--ease-out),
+    box-shadow .22s var(--ease-out),
+    border-color .22s var(--ease-out),
+    background .22s var(--ease-out);
+}
+
+.classrow:hover {
+  background: var(--color-surface-2);
+}
+
+/* ---- Landing / hero: ambient accent underline ---- */
+
+.landing__lead {
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.landing__lead::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  box-shadow: 0 0 8px var(--color-accent-glow);
+  animation: lead-line .7s var(--ease-out) both;
+}
+
+@keyframes lead-line {
+  from { width: 0; opacity: 0; }
+  to { width: 60px; opacity: 1; }
+}
+
+/* ---- Soften on small screens ---- */
+
+@media (max-width: 640px) {
+  .lab__body::before { opacity: .06; }
+  .lab--focus .lab__chrome::after { height: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-body, .stack-2 > *, .stack-3 > *, .stack-4 > *, .stack-5 > *,
+  .page-head, .lead-line { animation: none; }
+}

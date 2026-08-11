@@ -1,4 +1,4 @@
-# IT Security Basics Playground — Style Guide
+# IT Security Basics Playground , Style Guide
 
 Every lab, screen, and component MUST follow this document.
 Do not invent new values. Reference these tokens instead of hard-coding values.
@@ -47,7 +47,7 @@ All tokens are defined in `src/styles/tokens.css`. Never hard-code colors in com
 | `--glass-bg` | `rgba(18, 26, 35, 0.55)` | Translucent glass surface. |
 | `--glass-border` | `rgba(237, 243, 249, 0.12)` | Glass hairline. |
 
-Semantic status uses opacity/value of existing colors — **no rainbow palette**:
+Semantic status uses opacity/value of existing colors , **no rainbow palette**:
 
 | State | How it is expressed |
 | --- | --- |
@@ -86,7 +86,7 @@ System font stack. No external web font at runtime.
 ```
 
 Five text sizes maximum (plus one mono micro size for logs). Hierarchy comes from
-weight, case, tracking, opacity and layout — not from inventing sizes.
+weight, case, tracking, opacity and layout , not from inventing sizes.
 
 | Token | Size / Weight | Track | Use |
 | --- | --- | --- | --- |
@@ -113,7 +113,7 @@ One radius everywhere: **10px** (`--radius`).
 | Secondary hover | 44px | `--color-surface-2` | `--color-text` | same |
 | Ghost | 44px | transparent | `--color-text-muted` | none |
 | Disabled | 44px | `--color-surface-2` | `--color-text-faint` | `--color-border` |
-| Loading | 44px | primary/secondary + spinner replaces label | — | — |
+| Loading | 44px | primary/secondary + spinner replaces label | , | , |
 | Success (transient) | 44px | primary | ink | accent-glow pulse 0.6s |
 
 Small (`--control-h-sm`) and icon buttons (40px square) exist only for compact
@@ -195,16 +195,16 @@ completion. No decorative or looping animation.
 
 Reusable primitives (see `src/design-system/`):
 
-- `Button` — the only button loader in the app.
-- `Panel` — honest containers. Panel cards are approachable but sparse; most
+- `Button` , the only button loader in the app.
+- `Panel` , honest containers. Panel cards are approachable but sparse; most
   content sits directly on the surface.
-- `ProgressIndicator` — visible step location, subtle.
-- `StatusDot` / `Tag` — state expressed with accent + icon, not color alone.
-- `Skeleton` — matching layout placeholders.
-- `EmptyState` / `ErrorState` — guidance instead of silence.
-- `EventLog` — mono terminal-style log used selectively (telemetry, events).
-- `SystemMap` — the interactive NovaTech diagram.
-- `KillChain` — stage visualization (accent = current, subdued = done, muted = later).
+- `ProgressIndicator` , visible step location, subtle.
+- `StatusDot` / `Tag` , state expressed with accent + icon, not color alone.
+- `Skeleton` , matching layout placeholders.
+- `EmptyState` / `ErrorState` , guidance instead of silence.
+- `EventLog` , mono terminal-style log used selectively (telemetry, events).
+- `SystemMap` , the interactive NovaTech diagram.
+- `KillChain` , stage visualization (accent = current, subdued = done, muted = later).
 
 Rule: reuse a primitive where the copy/structure matches exactly; otherwise a
 focused local component is better than a forced abstraction.
@@ -215,7 +215,7 @@ focused local component is better than a forced abstraction.
 
 - **One question per screen.** Everything visible answers that one question.
 - **One dominant visual subject per screen.** One title, one simulation, one key
-  number — the rest recedes.
+  number , the rest recedes.
 - **Progressive disclosure.** A step only becomes visible when relevant.
 - **Every section supports explicit states:** `loading`, `empty`, `error`,
   `success`, `disabled`. Never change silently.

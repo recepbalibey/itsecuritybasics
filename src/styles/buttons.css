@@ -25,15 +25,45 @@
 }
 
 .btn--primary {
+  position: relative;
+  overflow: hidden;
   background: var(--color-accent);
   color: var(--color-accent-ink);
+  box-shadow: 0 6px 18px -10px var(--color-accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 .btn--primary:hover:not(:disabled) {
   background: var(--color-accent-bright);
 }
+.btn--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.38) 50%,
+    transparent 70%
+  );
+  background-size: 220% 100%;
+  background-position: 180% 0;
+  transition: background-position var(--dur-med) var(--ease-out);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn--primary:hover:not(:disabled)::after {
+  background-position: -40% 0;
+}
+
 .btn--primary:disabled {
   background: var(--color-surface-2);
   color: var(--color-text-faint);
+}
+
+.btn--primary:disabled::after {
+  display: none;
 }
 
 .btn--secondary {

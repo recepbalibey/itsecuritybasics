@@ -73,6 +73,9 @@ export function ClassOverview() {
 
   const title = t(`classMeta.c${c.id}.title`)
   const topic = t(`classMeta.c${c.id}.topic`)
+  const entryKey = `pages.classes.entry.c${c.id}`
+  const entryLead = t(`${entryKey}.lead`)
+  const hasEntry = entryLead !== `${entryKey}.lead`
 
   if (c.status === 'coming-soon') {
     return (
@@ -96,6 +99,48 @@ export function ClassOverview() {
     )
   }
 
+  if (hasEntry) {
+    return (
+      <div className="page screen-enter">
+        <div className="container stack-6">
+          <header className="page-head">
+            <p className="text-label muted">{t(`${entryKey}.eyebrow`, { id: String(c.id).padStart(2, '0') })}</p>
+            <h1 className="text-hero">{title}</h1>
+            <p className="muted landing__lead">{entryLead}</p>
+          </header>
+
+          <div className="classlead">
+            <div className="classlead__copy">
+              <p className="muted">{t(`${entryKey}.p1`)}</p>
+              <p className="muted">{t(`${entryKey}.p2`)}</p>
+              <div className="row meta-row">
+                <span className="tag tag--neutral" style={{ letterSpacing: '0.04em' }}>
+                  {t(`${entryKey}.meta`)}
+                </span>
+                <span className="text-label muted">{t(`${entryKey}.simulated`)}</span>
+              </div>
+              <div className="row" style={{ marginTop: 'var(--space-5)' }}>
+                <Link to={`/class/${c.id}/lab`}>
+                  <Button>
+                    {t('pages.classes.startLab')}
+                    <ArrowRight size={16} strokeWidth={1.75} aria-hidden />
+                  </Button>
+                </Link>
+              </div>
+            </div>
+<div className="classlead__sim panel panel--inset hologram-zone">
+              <span className="text-label muted">NovaTech</span>
+              <span className="text-mono accent-text" style={{ fontSize: 28, fontWeight: 600 }}>
+                {t('steps.understand.weak')}
+              </span>
+              <span className="muted">{t('steps.understand.weakNote')}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="page screen-enter">
       <div className="container stack-6">
@@ -110,7 +155,7 @@ export function ClassOverview() {
             <p className="muted">{t('pages.classes.overviewP1')}</p>
             <p className="muted">{t('pages.classes.overviewP2')}</p>
             <div className="row" style={{ marginTop: 'var(--space-5)' }}>
-              <Link to="/class/1/lab">
+              <Link to={`/class/${c.id}/lab`}>
                 <Button>
                   {t('pages.classes.startLab')}
                   <ArrowRight size={16} strokeWidth={1.75} aria-hidden />

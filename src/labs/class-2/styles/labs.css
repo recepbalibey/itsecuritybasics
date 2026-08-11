@@ -1,0 +1,137 @@
+/* Class 2 , key pairs, key sizes, guess lists, primitives, tags */
+
+.c2-keypair {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.c2-keypair__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.c2-keypair--narrow .c2-keypair__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.c2-keypair__card {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+}
+
+.c2-keypair__card--private {
+  border-color: var(--color-accent-border);
+  background: var(--color-accent-soft);
+}
+
+.c2-keypair__card--public {
+  border-color: var(--color-border);
+}
+
+.c2-keypair__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.c2-keypair__card--private .c2-keypair__icon {
+  color: var(--color-accent-bright);
+  border-color: var(--color-accent-border);
+}
+
+.c2-keypair__name {
+  font-size: 14px;
+  font-weight: var(--weight-semibold);
+}
+
+.c2-keypair__note {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.c2-keypair__value {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-muted);
+  word-break: break-all;
+}
+
+.c2-keysizes {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.c2-keysizes__card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  text-align: left;
+}
+
+.c2-keysizes__card.is-active {
+  border-color: var(--color-accent-border);
+  background: var(--color-accent-soft);
+}
+
+.c2-keysizes__bits {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.c2-keysizes__count {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-accent-bright);
+  text-align: right;
+}
+
+.c2-guess-list {
+  display: grid;
+  gap: var(--space-2);
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: var(--space-2);
+}
+
+.c2-primitive {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.c2-primitive--sym {
+  border-color: var(--color-accent-border);
+  background: var(--color-accent-soft);
+}
+
+.c2-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.c2-diffhex {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  word-break: break-all;
+  line-height: 1.7;
+}
