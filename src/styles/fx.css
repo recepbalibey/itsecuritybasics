@@ -1,0 +1,343 @@
+/* Holographic FX layer — glass depth, edge shimmer, specular highlights. */
+
+/* ---- Deep glass immersion on lab body ---- */
+
+.lab__body {
+  position: relative;
+}
+
+.lab__body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(900px 400px at 25% 30%, var(--color-accent-glow) 0%, transparent 70%),
+    radial-gradient(600px 300px at 75% 70%, var(--color-accent-glow) 0%, transparent 60%);
+  opacity: .08;
+}
+
+/* ---- Frosted glass depth bar at top of lab content ---- */
+
+.lab__body .container::before {
+  content: '';
+  display: block;
+  height: 1px;
+  margin-bottom: var(--space-4);
+  background: linear-gradient(90deg, transparent 0%, var(--color-accent-border) 20%, var(--color-accent-border) 80%, transparent 100%);
+  opacity: .5;
+  animation: bar-sheen 5s var(--ease-out) infinite;
+}
+
+@keyframes bar-sheen {
+  0%, 100% { opacity: .3; }
+  50% { opacity: .7; }
+}
+
+/* ---- Holographic card: specular diagonal highlight ---- */
+
+.c2-panel,
+.callout,
+.c4-card,
+.c5-case,
+.c6-alert,
+.c8-role-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.c2-panel::before,
+.callout::after,
+.c4-card::before,
+.c5-case::before,
+.c6-alert::before,
+.c8-role-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 30% 20%,
+    var(--color-accent-glow) 0%,
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity .5s var(--ease-out);
+  z-index: 1;
+}
+
+.c2-panel:hover::before,
+.callout:hover::after,
+.c4-card:hover::before,
+.c5-case:hover::before,
+.c6-alert:hover::before,
+.c8-role-card:hover::after {
+  opacity: .15;
+}
+
+/* ---- Edge glow trail on interactive panels ---- */
+
+.c2-panel,
+.callout {
+  transition: box-shadow .35s var(--ease-out),
+    border-color .35s var(--ease-out);
+}
+
+.c2-panel:hover,
+.callout:hover {
+  box-shadow:
+    0 0 0 1px var(--color-accent-border),
+    0 12px 36px -14px var(--color-accent-glow),
+    inset 0 1px 0 rgba(255,255,255,.04);
+}
+
+/* ---- Code/mono values: subtle laser glow ---- */
+
+.text-mono.accent-text,
+code.mono,
+.c4-meta__val,
+.c3-cert__val,
+.c6-packet__field .mono {
+  transition: text-shadow .3s var(--ease-out), color .3s var(--ease-out);
+}
+
+.text-mono.accent-text:hover,
+code.mono:hover,
+.c4-meta__val:hover,
+.c3-cert__val:hover,
+.c6-packet__field .mono:hover {
+  text-shadow: 0 0 18px var(--color-accent-glow);
+  color: var(--color-accent-bright);
+}
+
+/* ---- Button hover: enhanced specular ---- */
+
+.btn--primary::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: calc(var(--radius) + 2px);
+  background: var(--color-accent-glow);
+  opacity: 0;
+  filter: blur(14px);
+  transition: opacity .35s var(--ease-out);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.btn--primary:hover:not(:disabled)::before {
+  opacity: .6;
+}
+
+.btn--primary:hover:not(:disabled) {
+  box-shadow:
+    0 12px 32px -12px var(--color-accent-glow),
+    inset 0 1px 0 rgba(255,255,255,.25),
+    0 0 0 2px var(--color-accent-border);
+}
+
+/* ---- Icon buttons: micro lift + glow ---- */
+
+.iconbtn {
+  transition: transform .18s var(--ease-out),
+    color .2s var(--ease-out),
+    text-shadow .2s var(--ease-out);
+}
+
+.iconbtn:hover {
+  transform: scale(1.1);
+  text-shadow: 0 0 12px var(--color-accent-glow);
+  color: var(--color-accent-bright);
+}
+
+/* ---- Step header: subtle sheen on title ---- */
+
+.step-head .text-section {
+  transition: text-shadow .4s var(--ease-out);
+}
+
+.step-head:hover .text-section {
+  text-shadow: 0 0 20px var(--color-accent-glow);
+}
+
+/* ---- Tab/phase buttons: hover depth ---- */
+
+.c4-modes__btn,
+.c2-modes__btn,
+.c4-modes__btn {
+  transition: transform .18s var(--ease-out),
+    box-shadow .18s var(--ease-out),
+    background .2s var(--ease-out),
+    color .2s var(--ease-out);
+}
+
+.c4-modes__btn:hover,
+.c2-modes__btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px -4px var(--color-accent-glow);
+}
+
+/* ---- Smooth transitions for all content ---- */
+
+.container > * {
+  transition: opacity .3s var(--ease-out);
+}
+
+/* ---- Soften on small screens ---- */
+@media (max-width: 640px) {
+  .btn--primary::before { display: none; }
+  .c2-panel::before, .callout::after { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab__body .container::before,
+  .c2-panel::before, .callout::after,
+  .c4-card::before, .c5-case::before,
+  .c6-alert::before, .c8-role-card::after { animation: none; opacity: 0; }
+}
+
+/* ---- Card corner accent dots on hover ---- */
+
+.c4-card,
+.c5-case,
+.c8-role-card,
+.c5-evidence__item {
+  position: relative;
+}
+
+.c4-card::after,
+.c5-case::after,
+.c8-role-card::before,
+.c5-evidence__item::after {
+  content: '';
+  position: absolute;
+  top: 6px; right: 6px;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  opacity: 0;
+  box-shadow: 0 0 6px var(--color-accent-glow);
+  transition: opacity .35s var(--ease-out), transform .35s var(--ease-out);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.c4-card:hover::after,
+.c5-case:hover::after,
+.c8-role-card:hover::before,
+.c5-evidence__item:hover::after {
+  opacity: .8;
+  transform: scale(1.4);
+}
+
+/* ---- Section divider: gentle accent shimmer ---- */
+
+.c4-divider,
+.c4-divider {
+  position: relative;
+}
+
+.c4-divider::after {
+  content: '';
+  position: absolute;
+  top: -1px; left: 20%; right: 20%;
+  height: 1px;
+  background: var(--color-accent-glow);
+  opacity: 0;
+  filter: blur(3px);
+  transition: opacity 1.5s var(--ease-out);
+  pointer-events: none;
+}
+
+.c4-divider:hover::after {
+  opacity: .4;
+}
+
+/* ---- Profile chip: diagonal glass sheen sweep ---- */
+
+.c8-profile__chip {
+  position: relative;
+  overflow: hidden;
+}
+
+.c8-profile__chip::after {
+  content: '';
+  position: absolute;
+  top: -60%;
+  left: -60%;
+  width: 50%;
+  height: 220%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    var(--color-accent-glow) 50%,
+    transparent 100%
+  );
+  transform: skewX(-15deg);
+  opacity: 0;
+  transition: opacity .5s var(--ease-out);
+  pointer-events: none;
+}
+
+.c8-profile__chip:hover::after {
+  opacity: .2;
+  animation: chip-sheen 2s var(--ease-out) infinite;
+}
+
+@keyframes chip-sheen {
+  0% { left: -60%; }
+  50%, 100% { left: 120%; }
+}
+
+/* ---- Timeline dot: expand halo on hover ---- */
+
+.c5-timeline__row::before,
+.c8-workday__row::before {
+  transition: box-shadow .3s var(--ease-out),
+    background .3s var(--ease-out),
+    transform .3s var(--ease-out);
+}
+
+.c5-timeline__row:hover::before,
+.c8-workday__row:hover::before {
+  box-shadow: 0 0 12px var(--color-accent-glow);
+  background: var(--color-accent);
+  transform: scale(1.5);
+}
+
+/* ---- State block: gentle border pulse ---- */
+
+.state-block {
+  transition: border-color .5s var(--ease-out),
+    box-shadow .5s var(--ease-out);
+  animation: state-breathe 4s var(--ease-out) infinite;
+}
+
+@keyframes state-breathe {
+  0%, 100% { border-color: var(--color-border-strong); }
+  50% { border-color: var(--color-accent-border); box-shadow: 0 0 16px -6px var(--color-accent-glow); }
+}
+
+/* ---- Metric value: shimmer on hover ---- */
+
+.c4-meta__val,
+.c4-meta__item:hover .c4-meta__val {
+  transition: transform .25s var(--ease-out),
+    text-shadow .25s var(--ease-out);
+}
+
+.c4-meta__item:hover .c4-meta__val {
+  transform: scale(1.06);
+  text-shadow: 0 0 16px var(--color-accent-glow);
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .c4-card::after, .c5-case::after, .c8-role-card::before,
+  .c5-evidence__item::after, .c4-divider::after, .c8-profile__chip::after,
+  .state-block { animation: none; }
+}

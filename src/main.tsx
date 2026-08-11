@@ -23,6 +23,9 @@ import './styles/interactive.css'
 import './styles/hologram.css'
 import './styles/ambient.css'
 import './styles/depth.css'
+import './styles/fx.css'
+import './styles/polish.css'
+import './styles/premium.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

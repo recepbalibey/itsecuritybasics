@@ -1,0 +1,148 @@
+/* Polish layer — rotating edge light, ambient hue shift, card depth stacks. */
+
+/* ---- Rotating border light on glass panels ---- */
+
+@keyframes rotate-light {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.panel--glass {
+  position: relative;
+}
+
+.panel--glass::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: var(--radius);
+  padding: 2px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    var(--color-accent-glow) 90deg,
+    transparent 180deg,
+    transparent 360deg
+  );
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  opacity: .35;
+  animation: rotate-light 8s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.panel--glass > * { position: relative; z-index: 1; }
+
+/* ---- Card depth: layered shadow stack on hover ---- */
+
+.c2-panel:hover {
+  box-shadow:
+    0 1px 2px rgba(0,0,0,.3),
+    0 4px 8px rgba(0,0,0,.2),
+    0 8px 24px rgba(0,0,0,.15),
+    0 0 0 1px var(--color-accent-border),
+    0 0 32px -12px var(--color-accent-glow);
+}
+
+.c4-card:hover,
+.c5-case:hover {
+  box-shadow:
+    0 2px 4px rgba(0,0,0,.3),
+    0 6px 12px rgba(0,0,0,.2),
+    0 12px 28px rgba(0,0,0,.15),
+    0 0 0 1px var(--color-accent-border),
+    0 0 40px -14px var(--color-accent-glow);
+}
+
+/* ---- Accent pulse dot on active/completed indicators ---- */
+
+.completion__badge,
+.progress__bar.is-current {
+  position: relative;
+}
+
+.completion__badge::after,
+.progress__bar.is-current::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: transparent;
+  animation: dot-pulse 2s var(--ease-out) infinite;
+  pointer-events: none;
+}
+
+@keyframes dot-pulse {
+  0% { box-shadow: 0 0 0 0 var(--color-accent-glow); }
+  70% { box-shadow: 0 0 0 8px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* ---- Slow ambient hue rotation on bg glow (token-safe: accent goes warm-cool-warm) ---- */
+
+@keyframes hue-shift {
+  0%, 100% { filter: hue-rotate(0deg); }
+  25% { filter: hue-rotate(3deg); }
+  75% { filter: hue-rotate(-3deg); }
+}
+
+body::before {
+  animation: hue-shift 20s var(--ease-out) infinite;
+}
+
+/* ---- Hover: element slightly lifts with layered shadow ---- */
+
+.classrow:hover {
+  box-shadow:
+    0 2px 6px rgba(0,0,0,.25),
+    0 6px 18px rgba(0,0,0,.15),
+    0 0 0 1px var(--color-accent-border),
+    0 0 24px -10px var(--color-accent-glow);
+  transition: box-shadow .35s var(--ease-out), transform .25s var(--ease-out);
+}
+
+/* ---- Elevated surface: specular top highlight ---- */
+
+.callout::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 8px; right: 8px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-accent-border), transparent);
+  opacity: 0;
+  transition: opacity .4s var(--ease-out);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.callout:hover::after {
+  opacity: .6;
+}
+
+/* ---- Number/dot indicators: accent pulse ---- */
+
+.c2-chain__dot,
+.c4-score__fill {
+  transition: box-shadow .3s var(--ease-out);
+}
+
+.c2-chain__dot:hover {
+  box-shadow: 0 0 10px var(--color-accent-glow);
+  cursor: default;
+}
+
+/* ---- Soften everything on small screens ---- */
+
+@media (max-width: 640px) {
+  .panel--glass::after { animation: none; opacity: .15; }
+  body::before { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel--glass::after,
+  body::before,
+  .completion__badge::after,
+  .progress__bar.is-current::after { animation: none; }
+}

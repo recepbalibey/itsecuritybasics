@@ -1,0 +1,122 @@
+/* Premium polish — scrollbar, selection, link underlines, focus rings, drawer glass. */
+
+/* ---- Custom scrollbar with accent ---- */
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 3px;
+  transition: background .3s var(--ease-out);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-border);
+}
+
+/* Firefox scrollbar */
+* { scrollbar-width: thin; scrollbar-color: var(--color-border-strong) transparent; }
+
+/* ---- Enhanced text selection glow ---- */
+
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-bright);
+  text-shadow: 0 0 6px var(--color-accent-glow);
+}
+
+/* ---- Focus ring: soft accent glow ---- */
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-border);
+  outline-offset: 2px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 4px var(--color-accent-soft);
+}
+
+/* ---- Link hover: animated underline ---- */
+
+a:not(.btn):not(.iconbtn):not(.c2-rail__item):not(.classrow) {
+  text-decoration: none;
+  background-image: linear-gradient(var(--color-accent-border), var(--color-accent-border));
+  background-size: 0% 1px;
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+  transition: background-size .3s var(--ease-out);
+  padding-bottom: 1px;
+}
+
+a:not(.btn):not(.iconbtn):not(.c2-rail__item):not(.classrow):hover {
+  background-size: 100% 1px;
+}
+
+/* ---- Drawer: frosted glass immersion ---- */
+
+.shell__drawer {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(1.2);
+  border-right: 1px solid var(--glass-border);
+}
+
+/* ---- Header: glass backdrop ---- */
+
+.shell__header {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(1.2);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+/* ---- Active nav item: accent underline ---- */
+
+.shell__nav .is-active {
+  position: relative;
+}
+
+.shell__nav .is-active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0; right: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  box-shadow: 0 0 8px var(--color-accent-glow);
+}
+
+/* ---- Footer accent bar: glow ---- */
+
+.shell__footer {
+  border-top: 1px solid var(--color-accent-border);
+  box-shadow: 0 -2px 20px -8px var(--color-accent-glow);
+}
+
+/* ---- Lab chrome: glass depth ---- */
+
+.lab__chrome {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px) saturate(1.1);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+/* ---- Scroll-behavior: smooth scroll ---- */
+
+html { scroll-behavior: smooth; }
+
+/* ---- Checkbox / radio: accent glow on check ---- */
+
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+  accent-color: var(--color-accent);
+}
+
+/* ---- Code block: subtle rounded corners everywhere ---- */
+
+code, pre, .text-mono, .mono {
+  border-radius: 4px;
+}
+
+/* ---- Soften on small screens ---- */
+@media (max-width: 640px) {
+  .shell__drawer, .shell__header, .lab__chrome {
+    backdrop-filter: blur(8px) saturate(1);
+  }
+}
