@@ -341,3 +341,28 @@ code.mono:hover,
   .c5-evidence__item::after, .c4-divider::after, .c8-profile__chip::after,
   .state-block { animation: none; }
 }
+
+/* ---- Cursor spotlight: ambient light follows mouse ---- */
+
+html::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 9998;
+  background: radial-gradient(
+    600px circle at var(--cursor-x, 50%) var(--cursor-y, 50%),
+    var(--color-accent-glow) 0%,
+    transparent 60%
+  );
+  opacity: .25;
+  transition: opacity .6s var(--ease-out);
+}
+
+@media (max-width: 640px) {
+  html::before { opacity: .12; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html::before { opacity: 0; }
+}

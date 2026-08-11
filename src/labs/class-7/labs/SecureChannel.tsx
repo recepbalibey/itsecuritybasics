@@ -75,6 +75,10 @@ export function SecureChannel({ num, isDone, dispatch, onComplete }: Props) {
           <p className="muted">{t('c7.secure.desc')}</p>
         </Callout>
 
+        <Callout tone="neutral" label="How it works">
+          <p className="muted">Enable the three protection layers below. Send a message after each change. Eve's view changes as you add more protection. <strong>Enable all three, then send a message to complete.</strong></p>
+        </Callout>
+
         <div className="c2-panel">
           <span className="text-label">{t('c7.secure.togglesLabel')}</span>
           <div className="stack-2" style={{ marginTop: 'var(--space-2)' }}>
@@ -94,18 +98,15 @@ export function SecureChannel({ num, isDone, dispatch, onComplete }: Props) {
         </div>
 
         <div className="c2-panel">
-          <span className="text-label">{t('c7.unsafe.messageLabel')}</span>
-          <div className="row" style={{ gap: 'var(--space-2)', marginTop: 'var(--space-2)' }}>
-            <input
-              type="text"
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder={t('c7.secure.messagePlaceholder')}
-              disabled={sent || isDone}
-            />
+          <label className="field">
+            <span className="text-label">{t('c7.unsafe.messageLabel')}</span>
+            <input className="input" type="text" value={message} onChange={(e) => setMessage(e.target.value)}
+              placeholder={t('c7.secure.messagePlaceholder')} disabled={sent || isDone}
+              onKeyDown={(e) => { if (e.key === 'Enter') handleSend() }} />
+          </label>
+          <div className="row" style={{ marginTop: 'var(--space-2)' }}>
             <Button onClick={handleSend} disabled={!message.trim() || sent || isDone || enabled.size === 0}>
-              <Send size={14} strokeWidth={1.75} aria-hidden />
-              {t('c7.secure.sendBtn')}
+              <Send size={14} strokeWidth={1.75} aria-hidden />{t('c7.secure.sendBtn')}
             </Button>
           </div>
         </div>

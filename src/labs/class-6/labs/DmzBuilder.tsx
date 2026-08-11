@@ -102,7 +102,7 @@ export function DmzBuilder({ num, isDone, dispatch, onComplete }: Props) {
                 <div key={node.id} className="c6-dmz__node-row">
                   <span className="text-label">{node.label}</span>
                   <span className="mono muted">{node.ip}</span>
-                  <select
+                  <select className="input"
                     value={placements[node.id] || ''}
                     onChange={(e) => handlePlacement(node.id, e.target.value as Zone)}
                     disabled={placementChecked || isDone}

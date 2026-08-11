@@ -29,10 +29,9 @@ export function WorkdayTimeline({ num, isDone, onComplete }: Props) {
         </Callout>
 
         <div className="c4-modes">
-          <select
+          <select className="input c4-modes__select"
             value={roleId}
             onChange={(e) => setRoleId(e.target.value)}
-            className="c4-modes__select"
           >
             <option value="">{t('c8.workday.selectPlaceholder')}</option>
             {ROLES.map((r) => (

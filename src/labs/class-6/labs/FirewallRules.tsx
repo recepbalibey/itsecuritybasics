@@ -143,14 +143,14 @@ export function FirewallRules({ num, isDone, dispatch, onComplete }: Props) {
                 <div className="c6-rule-builder__row">
                   <label>
                     <span className="text-label muted">{t('c6.rules.field.action')}</span>
-                    <select value={newRule.action} onChange={(e) => setNewRule({ ...newRule, action: e.target.value as FirewallRule['action'] })}>
+                    <select className="input" value={newRule.action} onChange={(e) => setNewRule({ ...newRule, action: e.target.value as FirewallRule['action'] })}>
                       <option value="ALLOW">ALLOW</option>
                       <option value="DENY">DENY</option>
                     </select>
                   </label>
                   <label>
                     <span className="text-label muted">{t('c6.rules.field.dir')}</span>
-                    <select value={newRule.direction} onChange={(e) => setNewRule({ ...newRule, direction: e.target.value as FirewallRule['direction'] })}>
+                    <select className="input" value={newRule.direction} onChange={(e) => setNewRule({ ...newRule, direction: e.target.value as FirewallRule['direction'] })}>
                       <option value="INBOUND">INBOUND</option>
                       <option value="OUTBOUND">OUTBOUND</option>
                       <option value="ANY">ANY</option>
@@ -166,7 +166,7 @@ export function FirewallRules({ num, isDone, dispatch, onComplete }: Props) {
                   </label>
                   <label>
                     <span className="text-label muted">{t('c6.rules.field.proto')}</span>
-                    <select value={String(newRule.protocol)} onChange={(e) => setNewRule({ ...newRule, protocol: e.target.value as FirewallRule['protocol'] })}>
+                    <select className="input" value={String(newRule.protocol)} onChange={(e) => setNewRule({ ...newRule, protocol: e.target.value as FirewallRule['protocol'] })}>
                       <option value="TCP">TCP</option>
                       <option value="UDP">UDP</option>
                       <option value="ANY">ANY</option>

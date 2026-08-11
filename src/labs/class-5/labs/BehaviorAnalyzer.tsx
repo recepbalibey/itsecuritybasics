@@ -138,8 +138,7 @@ export function BehaviorAnalyzer({ num, isDone, dispatch, onComplete }: Props) {
                             {behaviorLabel(picked!)}
                           </span>
                         ) : (
-                          <select
-                            className="c5-log__select"
+                          <select className="input c5-log__select"
                             value=""
                             onChange={(e) => {
                               if (e.target.value) handleClassify(key, e.target.value as BehaviorType)

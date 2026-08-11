@@ -1,0 +1,93 @@
+/* Grain texture, border trails, micro-sparkle. */
+
+/* ---- Animated film grain overlay ---- */
+
+html::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain-shift .15s steps(3) infinite;
+}
+
+@keyframes grain-shift {
+  0% { background-position: 0 0; }
+  25% { background-position: -5px 3px; }
+  50% { background-position: 2px -4px; }
+  75% { background-position: -3px -2px; }
+  100% { background-position: 4px 1px; }
+}
+
+/* ---- Border draw: accent glow ring on panels ---- */
+
+.c2-panel:hover {
+  box-shadow:
+    0 0 0 1px var(--color-accent-border),
+    0 0 12px -4px var(--color-accent-glow),
+    0 8px 24px -10px rgba(0,0,0,.3);
+}
+
+/* ---- Micro-sparkle on focused/accent elements ---- */
+
+.status--accent svg,
+.tag--accent svg,
+.completion__badge svg {
+  filter: drop-shadow(0 0 4px var(--color-accent-glow));
+}
+
+/* ---- List item: subtle indent on hover ---- */
+
+.c2-list__item {
+  transition: transform .25s var(--ease-out), color .25s var(--ease-out);
+}
+
+.c2-list__item:hover {
+  transform: translateX(4px);
+  color: var(--color-accent-bright);
+}
+
+/* ---- Chain dot: subtle scale pulse ---- */
+
+.c2-chain__dot {
+  transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+}
+
+.c2-chain__item:hover .c2-chain__dot {
+  transform: scale(2);
+  box-shadow: 0 0 8px var(--color-accent-glow);
+  background: var(--color-accent);
+}
+
+/* ---- Divider lines: subtle accent pulse ---- */
+
+.c4-divider {
+  transition: border-color .5s var(--ease-out);
+}
+
+.c4-divider:hover {
+  border-color: var(--color-accent-border);
+  box-shadow: 0 1px 4px var(--color-accent-glow);
+}
+
+/* ---- Heading: subtle letter spacing adjustment on hover ---- */
+
+.text-section {
+  transition: letter-spacing .5s var(--ease-out);
+}
+
+.text-section:hover {
+  letter-spacing: .02em;
+}
+
+/* ---- Soften on small screens ---- */
+
+@media (max-width: 640px) {
+  html::after { opacity: .02; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html::after { animation: none; opacity: .02; }
+}
