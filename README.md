@@ -1,4 +1,4 @@
-# IT Security Basics , Playground
+# IT Security Basics - Playground
 
 An interactive security laboratory for bachelor's Informatics students.
 
