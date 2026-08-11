@@ -39,6 +39,13 @@ export function AuthzLab({ num, isDone, dispatch, onComplete }: Props) {
   const [lpChecked, setLpChecked] = useState(false)
   const [lpDone, setLpDone] = useState(false)
 
+  // Compute per-resource overprivilege status
+  const resourceStatus = MATRIX_RESOURCES.map((res) => {
+    const overForRes = overprivilegedCells(cells, MATRIX_BASELINE).filter((c) => c.resource === res)
+    const missingForRes = missingCells(cells, MATRIX_BASELINE).filter((c) => c.resource === res)
+    return { res, over: overForRes.length, missing: missingForRes.length, clean: overForRes.length === 0 && missingForRes.length === 0 }
+  })
+
   const toggle = (role: string, act: AccessAction, res: string) => {
     setChecked(false)
     setCells((c) =>
@@ -95,6 +102,15 @@ export function AuthzLab({ num, isDone, dispatch, onComplete }: Props) {
         {/* ---- Permission matrix ---- */}
         <Callout label={t('c4.authz.matrixTitle')}>
           <div className="stack-2">
+            <p className="muted">This lab has two tasks: <strong>1.</strong> Fix the permission matrix below (remove overprivileged cells), <strong>2.</strong> Pick the minimal permissions for a lecturer upload task. Both must be done to continue.</p>
+            <p className="muted" style={{ fontSize: 12 }}>Click cells to toggle permissions. Check each resource using the dropdown. Click "Check" when done.</p>
+            <div className="row" style={{ gap: 4, flexWrap: 'wrap' }}>
+              {resourceStatus.map((s) => (
+                <span key={s.res} className={`tag ${s.clean ? 'tag--accent' : ''}`} style={{ fontSize: 10, cursor: 'pointer' }} onClick={() => setResource(s.res)}>
+                  {t(`c4.access.matrixResource.${s.res}`)} {s.clean ? '✓' : ''}
+                </span>
+              ))}
+            </div>
             <label className="field">
               <span className="text-label muted">{t('c4.authz.resourceLabel')}</span>
               <select className="input" value={resource} onChange={(e) => setResource(e.target.value)} style={{ maxWidth: 200 }}>
@@ -184,6 +200,7 @@ export function AuthzLab({ num, isDone, dispatch, onComplete }: Props) {
         </Callout>
         <div className="stack-2">
           <span className="text-label">{t('c4.authz.leastPrompt')}</span>
+          <p className="muted" style={{ fontSize: 12 }}>To upload course material, a lecturer needs to <strong>Read, Create, and Modify</strong> the course material. Select exactly those three.</p>
           <div className="c4-pool">
             {LEAST_PRIV_OPTIONS.map((o) => (
               <button
