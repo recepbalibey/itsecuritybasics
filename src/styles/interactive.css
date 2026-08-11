@@ -306,7 +306,8 @@ select.input {
 .c2-quiz button,
 .c2-options button,
 .c3-pool__item,
-.c6-packet__svc-pill {
+.c6-packet__svc-pill,
+.c5-decision {
   position: relative;
   transition: border-color .22s var(--ease-out),
     background .22s var(--ease-out),
@@ -314,12 +315,22 @@ select.input {
     box-shadow .22s var(--ease-out),
     transform .18s var(--ease-out);
   cursor: pointer;
+  font-size: 14px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  display: block;
+  text-align: left;
+  width: 100%;
 }
 
 /* Subtle breathe animation to draw attention to clickable answers */
 .c2-options__btn:not([aria-pressed='true']):not(.is-correct):not(.is-wrong):not(:disabled),
 .c3-pool__item:not(.is-taken):not(:disabled),
-.c6-packet__svc-pill:not(.is-selected):not(:disabled) {
+.c6-packet__svc-pill:not(.is-selected):not(:disabled),
+.c5-decision:not(.is-selected):not(.is-correct):not(.is-wrong):not(:disabled) {
   animation: answer-breathe 3.5s var(--ease-out) infinite;
 }
 
@@ -331,7 +342,8 @@ select.input {
 .c2-options__btn:hover:not(:disabled),
 .c2-quiz button:hover:not(:disabled),
 .c3-pool__item:hover:not(:disabled),
-.c6-packet__svc-pill:hover:not(:disabled) {
+.c6-packet__svc-pill:hover:not(:disabled),
+.c5-decision:hover:not(:disabled) {
   border-color: var(--color-accent-border);
   box-shadow: 0 4px 18px -8px var(--color-accent-glow);
   transform: translateX(3px);
@@ -340,13 +352,15 @@ select.input {
 
 .c2-options__btn:active:not(:disabled),
 .c3-pool__item:active:not(:disabled),
-.c6-packet__svc-pill:active:not(:disabled) {
+.c6-packet__svc-pill:active:not(:disabled),
+.c5-decision:active:not(:disabled) {
   transform: translateX(3px) scale(.97);
 }
 
 .c2-options__btn[aria-pressed='true'],
 .c3-pool__item.is-taken,
-.c6-packet__svc-pill.is-selected {
+.c6-packet__svc-pill.is-selected,
+.c5-decision.is-selected {
   border-color: var(--color-accent-border);
   color: var(--color-accent-bright);
   background: var(--color-accent-soft);
@@ -355,7 +369,8 @@ select.input {
 }
 
 .c2-options__btn.is-correct,
-.c6-packet__svc-pill.is-correct {
+.c6-packet__svc-pill.is-correct,
+.c5-decision.is-correct {
   background: var(--color-accent-soft);
   color: var(--color-accent-bright);
   border-color: var(--color-accent-border);
@@ -376,5 +391,5 @@ select.input {
 
 @media (prefers-reduced-motion: reduce) {
   .c2-options__btn, .c2-quiz button, .c3-pool__item,
-  .c6-packet__svc-pill { animation: none; transition: none; }
+  .c6-packet__svc-pill, .c5-decision { animation: none; transition: none; }
 }

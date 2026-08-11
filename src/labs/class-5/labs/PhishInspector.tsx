@@ -129,15 +129,16 @@ export function PhishInspector({ num, isDone, dispatch, onComplete }: Props) {
         </div>
 
         <Callout label={t('c5.phish.decisionTitle')}>
-          <p className="muted">{t('c5.phish.decisionPrompt')}</p>
-          <div className="stack-2">
+          <p className="muted" style={{ marginBottom: 'var(--space-3)' }}>{t('c5.phish.decisionPrompt')}</p>
+          <div className="c2-options">
             {(['open', 'report', 'ignore', 'contact'] as Decision[]).map((key) => (
               <button
                 key={key}
                 type="button"
-                className={`c5-decision${decision === key ? ' is-selected' : ''}${decisionCorrect && key === 'report' ? ' is-correct' : ''}${decision !== null && !decisionCorrect && key === decision ? ' is-wrong' : ''}`}
+                className={`c2-options__btn${decision === key ? (decisionCorrect && key === 'report' ? ' is-correct' : key === decision ? ' is-wrong' : '') : ''}`}
                 onClick={() => { if (!isDone) setDecision(key) }}
                 disabled={isDone}
+                aria-pressed={decision === key}
               >
                 {t(`c5.phish.decision.${key}`)}
               </button>
