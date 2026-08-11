@@ -1,0 +1,137 @@
+/* Edge layer — safe micro-interactions that won't cause layout shift. */
+
+/* ---- Muted text brightens on hover ---- */
+
+.muted {
+  transition: color .3s var(--ease-out);
+}
+
+.c2-panel:hover .muted,
+.callout:hover .muted,
+.c5-case:hover .muted,
+.c4-card:hover .muted {
+  color: var(--color-text);
+}
+
+/* ---- Number emphasis on chain steps ---- */
+
+.c2-chain__item {
+  transition: transform .25s var(--ease-out), color .25s var(--ease-out);
+}
+
+.c2-chain__item:hover {
+  color: var(--color-accent-bright);
+}
+
+.c2-chain__item:hover .c2-chain__dot {
+  animation: dot-glow .6s var(--ease-out) both;
+}
+
+@keyframes dot-glow {
+  from { box-shadow: 0 0 0 0 var(--color-accent-glow); }
+  to { box-shadow: 0 0 8px 2px var(--color-accent-glow); }
+}
+
+/* ---- Tag lift on hover ---- */
+
+.tag {
+  transition: transform .2s var(--ease-out), box-shadow .2s var(--ease-out);
+}
+
+.tag:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 6px -2px var(--color-accent-glow);
+}
+
+/* ---- Fact cards: subtle border highlight ---- */
+
+.fact {
+  transition: border-color .3s var(--ease-out), color .3s var(--ease-out), box-shadow .3s var(--ease-out);
+}
+
+.fact:hover {
+  border-color: var(--color-accent-border);
+  color: var(--color-accent-bright);
+  box-shadow: 0 2px 10px -4px var(--color-accent-glow);
+}
+
+/* ---- Drawer number badge: accent glow on hover ---- */
+
+.drawer__num {
+  transition: box-shadow .3s var(--ease-out), color .3s var(--ease-out);
+}
+
+.drawer__item:hover .drawer__num {
+  color: var(--color-accent-bright);
+  box-shadow: inset 0 0 8px -2px var(--color-accent-glow);
+}
+
+/* ---- Footer accent bar: subtle pulse ---- */
+
+.shell__footer {
+  transition: border-color 1.5s var(--ease-out);
+}
+
+.shell__footer:hover {
+  border-color: var(--color-accent-border);
+}
+
+/* ---- Progress count number: accent on hover ---- */
+
+.progress__count {
+  transition: color .3s var(--ease-out), text-shadow .3s var(--ease-out);
+}
+
+.progress__count:hover {
+  color: var(--color-accent-bright);
+  text-shadow: 0 0 8px var(--color-accent-glow);
+}
+
+/* ---- Brand mark: subtle rotation on hover ---- */
+
+.brand__mark svg {
+  transition: transform .4s var(--ease-out), color .3s var(--ease-out);
+}
+
+.brand:hover .brand__mark svg {
+  transform: rotate(-12deg);
+  color: var(--color-accent-bright);
+}
+
+/* ---- Back link: accent underline on hover ---- */
+
+.lab__back {
+  transition: color .3s var(--ease-out);
+}
+
+.lab__back:hover {
+  color: var(--color-accent-bright);
+}
+
+/* ---- Table header: subtle highlight ---- */
+
+.c6-rule-table th:hover,
+.c3-crl__table th:hover,
+.c8-skill-matrix__table th:hover {
+  color: var(--color-accent-bright);
+  transition: color .2s var(--ease-out);
+}
+
+/* ---- Footer row: subtle text glow ---- */
+
+.footer-row .muted {
+  transition: color .3s var(--ease-out), text-shadow .3s var(--ease-out);
+}
+
+.footer-row .muted:hover {
+  text-shadow: 0 0 6px var(--color-accent-glow);
+}
+
+/* ---- Soften on small screens ---- */
+@media (max-width: 640px) {
+  .tag:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand__mark svg { transition: none; }
+  .c2-chain__dot { animation: none; }
+}

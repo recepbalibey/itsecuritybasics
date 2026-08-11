@@ -30,6 +30,7 @@ import './styles/grain.css'
 import './styles/glow.css'
 import './styles/spark.css'
 import './styles/aura.css'
+import './styles/edge.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

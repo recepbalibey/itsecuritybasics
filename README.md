@@ -6,6 +6,8 @@ An interactive security laboratory for bachelor's Informatics students.
 
 Every concept in this course is a simulation you can touch. You will investigate incidents, break passwords, configure firewalls, trace malware, establish encrypted channels, and explore cybersecurity careers through interactive labs instead of slides.
 
+![IT Security Basics Playground demo](demo.gif)
+
 ---
 
 ## What makes this different
