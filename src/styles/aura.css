@@ -3,9 +3,7 @@
 /* ---- Floating animation on important icons ---- */
 
 .completion__badge svg,
-.status--accent svg,
-.c2-heroq svg,
-.c4-heroq svg {
+.status--accent svg {
   animation: float-gentle 4s var(--ease-out) infinite;
 }
 
@@ -89,32 +87,12 @@
   to { background-position: -200% 0; }
 }
 
-/* ---- Liquid glass on hover for panels ---- */
-
-.c2-panel:hover {
-  background-image: linear-gradient(
-    135deg,
-    var(--color-surface) 0%,
-    var(--color-surface-2) 50%,
-    var(--color-surface) 100%
-  );
-  background-size: 200% 200%;
-  animation: liquid-shift 3s var(--ease-out) infinite;
-}
-
-@keyframes liquid-shift {
-  0%, 100% { background-position: 0% 0%; }
-  50% { background-position: 100% 100%; }
-}
-
-/* ---- Concept card: 3D pop on open ---- */
+/* ---- Concept card: subtle accent border on open ---- */
 
 .c4-card.is-open {
-  transform: perspective(400px) rotateX(3deg) translateZ(10px);
   box-shadow:
-    0 8px 24px -8px rgba(0,0,0,.4),
     0 0 0 1px var(--color-accent-border),
-    0 0 28px -8px var(--color-accent-glow);
+    0 4px 16px -6px var(--color-accent-glow);
 }
 
 /* ---- Result card: glow emission ---- */
@@ -134,23 +112,6 @@
 .field:focus-within .text-label {
   color: var(--color-accent-bright);
   transition: color .2s var(--ease-out);
-}
-
-.field:focus-within .text-label::before {
-  content: '';
-  display: inline-block;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--color-accent);
-  margin-right: 6px;
-  box-shadow: 0 0 4px var(--color-accent-glow);
-  animation: dot-appear .2s var(--ease-out) both;
-}
-
-@keyframes dot-appear {
-  from { opacity: 0; transform: scale(0); }
-  to { opacity: 1; transform: scale(1); }
 }
 
 /* ---- Secondary button: accent ghost on hover ---- */
