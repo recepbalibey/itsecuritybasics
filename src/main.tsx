@@ -31,6 +31,7 @@ import './styles/glow.css'
 import './styles/spark.css'
 import './styles/aura.css'
 import './styles/edge.css'
+import './styles/neo.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

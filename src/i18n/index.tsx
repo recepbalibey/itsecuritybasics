@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { dictionaries } from './dictionaries'
 import type { Dict, DictValue } from './dictionaries'
 
-export type Lang = 'en' | 'de'
+export type Lang = 'en' | 'de' | 'tr'
 
 interface I18nValue {
   lang: Lang
@@ -13,7 +13,7 @@ interface I18nValue {
 
 const I18nContext = createContext<I18nValue | null>(null)
 
-export const LANGS: Lang[] = ['en', 'de']
+export const LANGS: Lang[] = ['en', 'de', 'tr']
 
 const KEY = 'itsb-lang'
 
@@ -37,10 +37,10 @@ function fill(template: string, vars?: Record<string, string | number>): string 
 
 function detect(): Lang {
   try {
-    return window.localStorage.getItem(KEY) === 'de' ? 'de' : 'en'
-  } catch {
-    return 'en'
-  }
+    const stored = window.localStorage.getItem(KEY)
+    if (stored === 'de' || stored === 'tr') return stored
+  } catch { /* ignore */ }
+  return 'en'
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {
