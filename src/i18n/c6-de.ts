@@ -207,7 +207,7 @@ export const c6De: Dict = {
     hintTitle: 'Hinweis',
     missionHint: 'Erstellen Sie eine Regel: ALLOW, Quelle ANY, Ziel 192.0.2.20, Protokoll TCP, Port 443, Richtung INBOUND.',
     phase1Title: 'Ihre Firewall-Regeln',
-    phase1Lead: 'Prufen Sie die Startregeln. Fugen Sie die erste Regel hinzu, die HTTPS zum Webserver erlaubt.',
+    phase1Lead: 'Prüfen Sie die Startregeln. Fügen Sie die erste Regel hinzu, die HTTPS zum Webserver erlaubt.',
     phase2Title: 'Ihre erste Regel',
     phase2Lead: 'Erstellen Sie eine Regel, die HTTPS-Verkehr zum Webserver erlaubt.',
     phase3Title: 'Standardrichtlinie',
